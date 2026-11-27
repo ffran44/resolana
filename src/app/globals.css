@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+/*
+ * Tokens de diseño — estilo editorial de lámina técnica (skill diagram-design).
+ * Papel claro con puntos, tinta azul pizarra, líneas finas en vez de sombras,
+ * radios chicos. Instrument Serif para títulos y notas, Geist para el texto,
+ * Geist Mono solo para números y rótulos técnicos.
+ *
+ * Semáforo en tonos editoriales: salvia (ok), mostaza (límite de acción) y
+ * mandarina quemada (supera el límite, el acento principal).
+ * El tema sigue al teléfono (claro u oscuro).
+ */
+:root {
+  --paper: #f5f5f5;          /* papel */
+  --paper-2: #ececec;        /* superficie secundaria */
+  --panel: #ffffff;          /* tarjetas y opciones */
+  --ink: #2d3142;            /* tinta */
+  --ink-strong: #111111;     /* texto sobre colores cálidos */
+  --muted: #4f5d75;          /* texto secundario (6,1:1) */
+  --soft: #5a6580;           /* rótulos (5,3:1) */
+  --rule: rgba(45, 49, 66, 0.12);   /* línea fina decorativa */
+  --rule-strong: #4f5d75;    /* bordes que importan (≥ 3:1) */
+  /* Cielo de día: celeste de la bandera arriba, que se aclara hacia abajo,
+     y un resplandor dorado (el oro del sol del logo) detrás del logo. */
+  --sky-top: #d3e6f6;
+  --sky-mid: #e8f1fa;
+  --sky-bottom: #f6f8fb;
+  --sun-glow: rgba(246, 180, 14, 0.22);
+
+  --ok: #637856;             /* salvia (texto blanco encima: 5:1) */
+  --ok-ink: #ffffff;
+  --ok-soft: rgba(99, 120, 86, 0.12);
+  --warn: #b8915a;           /* mostaza */
+  --warn-ink: #111111;
+  --warn-soft: rgba(184, 145, 90, 0.16);
+  --bad: #bf4520;            /* mandarina quemada (acento) */
+  --bad-ink: #ffffff;
+  --bad-soft: rgba(191, 69, 32, 0.08);
+}
+
+/* Modo oscuro: lo activa el script de tema según la hora (ver ThemeByTime),
+   no la configuración del teléfono. Claro de 08:00 a 18:30, oscuro el resto. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  & {
+    --paper: #2d3142;
+    --paper-2: #393e53;
+    --panel: #343849;
+    --ink: #f5f5f5;
+    --ink-strong: #111111;
+    --muted: #bfc0c0;
+    --soft: #a3abbd; /* 5,1:1 sobre las tarjetas oscuras (#949eb2 daba 4,3:1) */
+    --rule: rgba(245, 245, 245, 0.12);
+    --rule-strong: #bfc0c0;
+    /* Cielo de noche: azul profundo que baja al azul pizarra, con un
+       resplandor dorado muy tenue, como el último sol. */
+    --sky-top: #1b2338;
+    --sky-mid: #232c45;
+    --sky-bottom: #2d3142;
+    --sun-glow: rgba(246, 180, 14, 0.07);
+
+    --ok: #9caf8f;
+    --ok-ink: #111111;
+    --ok-soft: rgba(156, 175, 143, 0.14);
+    --warn: #d3ad7a;
+    --warn-ink: #111111;
+    --warn-soft: rgba(211, 173, 122, 0.14);
+    --bad: #f08a59;
+    --bad-ink: #111111;
+    --bad-soft: rgba(240, 138, 89, 0.12);
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-soft: var(--soft);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-ok: var(--ok);
+  --color-ok-ink: var(--ok-ink);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-ink: var(--warn-ink);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-ink: var(--bad-ink);
+  --color-bad-soft: var(--bad-soft);
+
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-serif);
+
+  /* Radios chicos, de lámina: contenedores 8, controles 6, etiquetas 4. */
+  --radius-card: 0.5rem;
+  --radius-control: 0.375rem;
+  --radius-inner: 0.25rem;
+
+  /* Sin sombras: la separación la da una línea fina de 1 px. */
+  --shadow-card: 0 0 0 1px var(--rule);
+}
+
+:root {
+  /* Curva de salida marcada para respuestas de interfaz. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Respuesta al tocar: se hunde apenas (100–160 ms). */
+@utility press {
+  transition-property: transform, background-color, color, border-color, opacity;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
+
+/* Entrada de cada paso del asistente: corta y sutil. */
+@utility step-enter {
+  animation: step-enter 220ms var(--ease-out);
+}
+@keyframes step-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+html {
+  color-scheme: light;
+  background-color: var(--sky-top);
+  accent-color: var(--ink);
+  scrollbar-color: var(--rule-strong) transparent;
+}
+
+body {
+  /* Cielo según la hora (ver tokens --sky-*): degradado vertical fijo a la
+     pantalla + resplandor del sol arriba a la izquierda, detrás del logo. */
+  background-color: var(--sky-bottom);
+  background-image:
+    radial-gradient(circle at 8% 0%, var(--sun-glow), transparent 34%),
+    linear-gradient(to bottom, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-bottom) 100%);
+  background-attachment: fixed;
+  min-height: 100dvh;
+  color: var(--ink);
+  font-family: var(--font-geist), system-ui, sans-serif;
+  caret-color: var(--ink);
+}
+
+/* Superficies del navegador con los colores de la app. */
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Foco visible al navegar con teclado (accesibilidad). */
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Rótulo técnico: Geist Mono chico, en mayúsculas y espaciado. */
+.label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+/* Nota editorial: Instrument Serif en itálica. */
+.callout {
+  font-family: var(--font-serif), serif;
+  font-style: italic;
+}
+
+/* Sacar el triángulo por defecto de <summary> (se dibuja uno propio). */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

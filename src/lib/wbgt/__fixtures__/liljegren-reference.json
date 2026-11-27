@@ -1,0 +1,6726 @@
+{
+ "source": "lwbgt 1.2.1 (Argonne Liljegren WBGT v1.1 C code)",
+ "generatedBy": "scripts/liljegren_reference.py",
+ "cases": [
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 6,
+    "day": 11,
+    "hour": 14,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 989.0,
+    "pressure_hpa": 1012.3,
+    "air_temperature_c": 11.7,
+    "relative_humidity_percent": 52.2,
+    "wind_speed_m_s": 3.03,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 12.301959037780762,
+    "tg": 22.394861221313477,
+    "tnw": 9.504266738891602,
+    "windSpeed2m": 2.5795600414276123
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 8,
+    "day": 20,
+    "hour": 1,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 906.9,
+    "pressure_hpa": 1005.7,
+    "air_temperature_c": 6.6,
+    "relative_humidity_percent": 64.3,
+    "wind_speed_m_s": 6.07,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 11.086356163024902,
+    "tg": 22.41704750061035,
+    "tnw": 8.489923477172852,
+    "windSpeed2m": 4.059253692626953
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 11,
+    "day": 14,
+    "hour": 2,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 290.5,
+    "pressure_hpa": 872.7,
+    "air_temperature_c": 17.1,
+    "relative_humidity_percent": 31.3,
+    "wind_speed_m_s": 2.78,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 13.364273071289062,
+    "tg": 22.636499404907227,
+    "tnw": 10.181390762329102,
+    "windSpeed2m": 2.1837317943573
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 6,
+    "day": 17,
+    "hour": 0,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 671.9,
+    "pressure_hpa": 1003.7,
+    "air_temperature_c": 19.5,
+    "relative_humidity_percent": 20.6,
+    "wind_speed_m_s": 2.43,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 18.899402618408203,
+    "tg": 35.502647399902344,
+    "tnw": 14.069818496704102,
+    "windSpeed2m": 1.4993922710418701
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 12,
+    "hour": 19,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 52.0,
+    "pressure_hpa": 926.6,
+    "air_temperature_c": 37.4,
+    "relative_humidity_percent": 66.8,
+    "wind_speed_m_s": 4.65,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 33.551910400390625,
+    "tg": 38.37218475341797,
+    "tnw": 31.624963760375977,
+    "windSpeed2m": 3.109642505645752
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 3,
+    "hour": 17,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 937.2,
+    "pressure_hpa": 1017.4,
+    "air_temperature_c": 24.9,
+    "relative_humidity_percent": 60.9,
+    "wind_speed_m_s": 9.0,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 23.937700271606445,
+    "tg": 34.910667419433594,
+    "tnw": 20.66509437561035,
+    "windSpeed2m": 6.523016929626465
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 12,
+    "hour": 14,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 31.4,
+    "pressure_hpa": 912.3,
+    "air_temperature_c": 7.7,
+    "relative_humidity_percent": 37.6,
+    "wind_speed_m_s": 2.64,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 3.6083977222442627,
+    "tg": 6.542382717132568,
+    "tnw": 2.1856017112731934,
+    "windSpeed2m": 1.7654744386672974
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 7,
+    "hour": 8,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 440.5,
+    "pressure_hpa": 993.1,
+    "air_temperature_c": 30.6,
+    "relative_humidity_percent": 41.5,
+    "wind_speed_m_s": 4.6,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 26.364761352539062,
+    "tg": 38.734275817871094,
+    "tnw": 22.2255802154541,
+    "windSpeed2m": 3.076205253601074
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 1,
+    "day": 31,
+    "hour": 1,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 616.5,
+    "pressure_hpa": 994.7,
+    "air_temperature_c": 31.3,
+    "relative_humidity_percent": 52.2,
+    "wind_speed_m_s": 1.4,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 32.5179443359375,
+    "tg": 50.37133026123047,
+    "tnw": 27.590967178344727,
+    "windSpeed2m": 0.7970554232597351
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 12,
+    "day": 7,
+    "hour": 19,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 260.6,
+    "pressure_hpa": 912.8,
+    "air_temperature_c": 25.9,
+    "relative_humidity_percent": 63.6,
+    "wind_speed_m_s": 0.3,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 26.862384796142578,
+    "tg": 36.570579528808594,
+    "tnw": 24.226099014282227,
+    "windSpeed2m": 0.2680361568927765
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 10,
+    "day": 8,
+    "hour": 3,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 821.5,
+    "pressure_hpa": 926.2,
+    "air_temperature_c": 33.8,
+    "relative_humidity_percent": 12.8,
+    "wind_speed_m_s": 2.84,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 27.185407638549805,
+    "tg": 51.02593231201172,
+    "tnw": 19.42888832092285,
+    "windSpeed2m": 2.230862617492676
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 10,
+    "day": 22,
+    "hour": 11,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 858.4,
+    "pressure_hpa": 1001.5,
+    "air_temperature_c": 6.4,
+    "relative_humidity_percent": 71.9,
+    "wind_speed_m_s": 3.74,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 8.733887672424316,
+    "tg": 17.00969886779785,
+    "tnw": 6.702783107757568,
+    "windSpeed2m": 2.7106759548187256
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 15,
+    "hour": 16,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 757.4,
+    "pressure_hpa": 871.0,
+    "air_temperature_c": 36.5,
+    "relative_humidity_percent": 44.3,
+    "wind_speed_m_s": 4.49,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 32.1329460144043,
+    "tg": 48.26232147216797,
+    "tnw": 26.90069007873535,
+    "windSpeed2m": 3.5269622802734375
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 8,
+    "day": 24,
+    "hour": 10,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 832.5,
+    "pressure_hpa": 926.4,
+    "air_temperature_c": 27.5,
+    "relative_humidity_percent": 74.4,
+    "wind_speed_m_s": 8.01,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 28.623254776000977,
+    "tg": 40.22716522216797,
+    "tnw": 25.46831703186035,
+    "windSpeed2m": 6.291975498199463
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 1,
+    "day": 14,
+    "hour": 21,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 984.6,
+    "pressure_hpa": 1004.8,
+    "air_temperature_c": 26.1,
+    "relative_humidity_percent": 48.6,
+    "wind_speed_m_s": 4.09,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 24.00848388671875,
+    "tg": 36.821006774902344,
+    "tnw": 20.048974990844727,
+    "windSpeed2m": 2.9643490314483643
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 17,
+    "hour": 16,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 368.1,
+    "pressure_hpa": 1001.1,
+    "air_temperature_c": 14.1,
+    "relative_humidity_percent": 55.3,
+    "wind_speed_m_s": 3.21,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 13.98608112335205,
+    "tg": 23.275781631469727,
+    "tnw": 11.315607070922852,
+    "windSpeed2m": 2.326542854309082
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 10,
+    "day": 25,
+    "hour": 7,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 1045.8,
+    "pressure_hpa": 919.0,
+    "air_temperature_c": 34.1,
+    "relative_humidity_percent": 91.7,
+    "wind_speed_m_s": 6.06,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 38.423946380615234,
+    "tg": 53.622703552246094,
+    "tnw": 34.69915008544922,
+    "windSpeed2m": 4.052566051483154
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 6,
+    "day": 16,
+    "hour": 0,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 485.6,
+    "pressure_hpa": 863.9,
+    "air_temperature_c": 25.2,
+    "relative_humidity_percent": 23.7,
+    "wind_speed_m_s": 6.78,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 19.101961135864258,
+    "tg": 32.93303680419922,
+    "tnw": 14.279077529907227,
+    "windSpeed2m": 4.534059524536133
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 2,
+    "day": 13,
+    "hour": 12,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 161.4,
+    "pressure_hpa": 1009.9,
+    "air_temperature_c": 22.6,
+    "relative_humidity_percent": 92.2,
+    "wind_speed_m_s": 1.0,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 23.658817291259766,
+    "tg": 27.21892738342285,
+    "tnw": 22.79290199279785,
+    "windSpeed2m": 0.7855150103569031
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 2,
+    "day": 15,
+    "hour": 11,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 1030.1,
+    "pressure_hpa": 1002.2,
+    "air_temperature_c": 14.8,
+    "relative_humidity_percent": 21.9,
+    "wind_speed_m_s": 8.11,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 10.742629051208496,
+    "tg": 21.1154727935791,
+    "tnw": 7.199334621429443,
+    "windSpeed2m": 5.423483848571777
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 18,
+    "hour": 21,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 112.9,
+    "pressure_hpa": 1003.1,
+    "air_temperature_c": 32.8,
+    "relative_humidity_percent": 28.5,
+    "wind_speed_m_s": 8.8,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 23.716075897216797,
+    "tg": 33.654502868652344,
+    "tnw": 19.578821182250977,
+    "windSpeed2m": 6.912532329559326
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 23,
+    "hour": 7,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 201.9,
+    "pressure_hpa": 863.6,
+    "air_temperature_c": 12.7,
+    "relative_humidity_percent": 52.0,
+    "wind_speed_m_s": 4.79,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 10.45330810546875,
+    "tg": 15.811304092407227,
+    "tnw": 8.601495742797852,
+    "windSpeed2m": 3.203266143798828
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 1,
+    "hour": 9,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 846.1,
+    "pressure_hpa": 1003.9,
+    "air_temperature_c": 23.6,
+    "relative_humidity_percent": 88.9,
+    "wind_speed_m_s": 3.41,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 28.678058624267578,
+    "tg": 42.40386199951172,
+    "tnw": 25.481836318969727,
+    "windSpeed2m": 2.280404567718506
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "hour": 4,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 593.9,
+    "pressure_hpa": 1000.8,
+    "air_temperature_c": 23.6,
+    "relative_humidity_percent": 29.1,
+    "wind_speed_m_s": 3.61,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 20.478363037109375,
+    "tg": 34.795738220214844,
+    "tnw": 15.941736221313477,
+    "windSpeed2m": 2.8357090950012207
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 1,
+    "day": 8,
+    "hour": 19,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 222.4,
+    "pressure_hpa": 1007.1,
+    "air_temperature_c": 23.3,
+    "relative_humidity_percent": 11.2,
+    "wind_speed_m_s": 1.85,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 15.569210052490234,
+    "tg": 26.752710342407227,
+    "tnw": 11.269525527954102,
+    "windSpeed2m": 1.4532028436660767
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 1,
+    "hour": 3,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 801.6,
+    "pressure_hpa": 1005.3,
+    "air_temperature_c": 6.6,
+    "relative_humidity_percent": 56.3,
+    "wind_speed_m_s": 4.83,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 10.573156356811523,
+    "tg": 21.762659072875977,
+    "tnw": 7.943749904632568,
+    "windSpeed2m": 3.230015516281128
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 22,
+    "hour": 20,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 484.7,
+    "pressure_hpa": 922.4,
+    "air_temperature_c": 19.3,
+    "relative_humidity_percent": 51.7,
+    "wind_speed_m_s": 0.3,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 24.504085540771484,
+    "tg": 42.52288055419922,
+    "tnw": 20.09929847717285,
+    "windSpeed2m": 0.23565451800823212
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 7,
+    "hour": 5,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 450.6,
+    "pressure_hpa": 1013.8,
+    "air_temperature_c": 29.5,
+    "relative_humidity_percent": 52.8,
+    "wind_speed_m_s": 7.35,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 26.29961395263672,
+    "tg": 36.055931091308594,
+    "tnw": 23.054895401000977,
+    "windSpeed2m": 5.773535251617432
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 5,
+    "day": 9,
+    "hour": 20,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 862.0,
+    "pressure_hpa": 1013.7,
+    "air_temperature_c": 34.8,
+    "relative_humidity_percent": 79.7,
+    "wind_speed_m_s": 7.25,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 34.365291595458984,
+    "tg": 42.09014129638672,
+    "tnw": 32.096092224121094,
+    "windSpeed2m": 4.848367214202881
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 26,
+    "hour": 15,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 951.2,
+    "pressure_hpa": 873.9,
+    "air_temperature_c": 21.4,
+    "relative_humidity_percent": 31.9,
+    "wind_speed_m_s": 6.05,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 18.329965591430664,
+    "tg": 33.72228240966797,
+    "tnw": 13.493585586547852,
+    "windSpeed2m": 4.384917259216309
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 1,
+    "hour": 0,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 357.2,
+    "pressure_hpa": 924.8,
+    "air_temperature_c": 33.1,
+    "relative_humidity_percent": 68.4,
+    "wind_speed_m_s": 5.04,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 31.470712661743164,
+    "tg": 40.01323699951172,
+    "tnw": 28.7972354888916,
+    "windSpeed2m": 3.3704512119293213
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 10,
+    "day": 11,
+    "hour": 20,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 939.0,
+    "pressure_hpa": 1012.2,
+    "air_temperature_c": 33.7,
+    "relative_humidity_percent": 41.9,
+    "wind_speed_m_s": 4.62,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 29.268699645996094,
+    "tg": 43.83196258544922,
+    "tnw": 24.4747257232666,
+    "windSpeed2m": 3.3484818935394287
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "hour": 14,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 357.5,
+    "pressure_hpa": 876.0,
+    "air_temperature_c": 39.8,
+    "relative_humidity_percent": 12.2,
+    "wind_speed_m_s": 1.95,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 27.383913040161133,
+    "tg": 46.88671112060547,
+    "tnw": 20.0379581451416,
+    "windSpeed2m": 1.7422349452972412
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 29,
+    "hour": 6,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 787.2,
+    "pressure_hpa": 1006.7,
+    "air_temperature_c": 19.7,
+    "relative_humidity_percent": 44.8,
+    "wind_speed_m_s": 5.77,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 19.41677474975586,
+    "tg": 32.559532165527344,
+    "tnw": 15.621240615844727,
+    "windSpeed2m": 4.532421588897705
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 11,
+    "day": 14,
+    "hour": 7,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 529.4,
+    "pressure_hpa": 1001.9,
+    "air_temperature_c": 18.3,
+    "relative_humidity_percent": 32.1,
+    "wind_speed_m_s": 0.0,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 26.646366119384766,
+    "tg": 43.609947204589844,
+    "tnw": 22.991968154907227,
+    "windSpeed2m": 0.12999999523162842
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 6,
+    "day": 4,
+    "hour": 14,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 386.8,
+    "pressure_hpa": 863.6,
+    "air_temperature_c": 25.5,
+    "relative_humidity_percent": 57.2,
+    "wind_speed_m_s": 6.89,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 22.798816680908203,
+    "tg": 31.428247451782227,
+    "tnw": 19.9473819732666,
+    "windSpeed2m": 5.412198543548584
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 11,
+    "day": 6,
+    "hour": 13,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 966.0,
+    "pressure_hpa": 863.0,
+    "air_temperature_c": 32.4,
+    "relative_humidity_percent": 13.0,
+    "wind_speed_m_s": 1.06,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 26.987308502197266,
+    "tg": 52.60826873779297,
+    "tnw": 18.8937931060791,
+    "windSpeed2m": 0.8326458930969238
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 16,
+    "hour": 17,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 615.5,
+    "pressure_hpa": 1004.1,
+    "air_temperature_c": 38.6,
+    "relative_humidity_percent": 89.5,
+    "wind_speed_m_s": 4.54,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 40.18130874633789,
+    "tg": 49.46587371826172,
+    "tnw": 37.754478454589844,
+    "windSpeed2m": 3.290499687194824
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 6,
+    "day": 30,
+    "hour": 16,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 959.8,
+    "pressure_hpa": 926.3,
+    "air_temperature_c": 19.2,
+    "relative_humidity_percent": 78.4,
+    "wind_speed_m_s": 0.3,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 26.951967239379883,
+    "tg": 44.746910095214844,
+    "tnw": 22.975122451782227,
+    "windSpeed2m": 0.2680361568927765
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 12,
+    "day": 12,
+    "hour": 2,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 865.7,
+    "pressure_hpa": 1013.5,
+    "air_temperature_c": 39.8,
+    "relative_humidity_percent": 43.2,
+    "wind_speed_m_s": 0.0,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 48.00017166137695,
+    "tg": 79.9062728881836,
+    "tnw": 40.05559539794922,
+    "windSpeed2m": 0.12999999523162842
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 2,
+    "day": 1,
+    "hour": 0,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 979.6,
+    "pressure_hpa": 914.8,
+    "air_temperature_c": 33.1,
+    "relative_humidity_percent": 36.6,
+    "wind_speed_m_s": 5.18,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 30.244693756103516,
+    "tg": 50.60491180419922,
+    "tnw": 24.01958656311035,
+    "windSpeed2m": 4.068967819213867
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 2,
+    "day": 26,
+    "hour": 22,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 439.3,
+    "pressure_hpa": 867.8,
+    "air_temperature_c": 11.7,
+    "relative_humidity_percent": 46.5,
+    "wind_speed_m_s": 4.02,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 10.641762733459473,
+    "tg": 20.043176651000977,
+    "tnw": 7.804467678070068,
+    "windSpeed2m": 3.422386407852173
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 4,
+    "hour": 18,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 454.3,
+    "pressure_hpa": 912.5,
+    "air_temperature_c": 37.7,
+    "relative_humidity_percent": 70.1,
+    "wind_speed_m_s": 6.18,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 36.14164733886719,
+    "tg": 45.72252655029297,
+    "tnw": 33.18163299560547,
+    "windSpeed2m": 4.132814884185791
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 9,
+    "hour": 6,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 1.9,
+    "pressure_hpa": 1002.1,
+    "air_temperature_c": 6.1,
+    "relative_humidity_percent": 75.3,
+    "wind_speed_m_s": 6.5,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 4.491891384124756,
+    "tg": 5.143304347991943,
+    "tnw": 4.076043605804443,
+    "windSpeed2m": 5.1058478355407715
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 11,
+    "day": 5,
+    "hour": 1,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 415.5,
+    "pressure_hpa": 1006.4,
+    "air_temperature_c": 12.7,
+    "relative_humidity_percent": 53.2,
+    "wind_speed_m_s": 3.13,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 12.83419418334961,
+    "tg": 20.83867835998535,
+    "tnw": 10.566370010375977,
+    "windSpeed2m": 2.4586620330810547
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 29,
+    "hour": 8,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 517.3,
+    "pressure_hpa": 1002.0,
+    "air_temperature_c": 32.8,
+    "relative_humidity_percent": 32.0,
+    "wind_speed_m_s": 2.81,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 28.042722702026367,
+    "tg": 44.206260681152344,
+    "tnw": 22.744958877563477,
+    "windSpeed2m": 1.8791601657867432
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 12,
+    "day": 5,
+    "hour": 2,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 208.8,
+    "pressure_hpa": 1019.4,
+    "air_temperature_c": 14.7,
+    "relative_humidity_percent": 75.1,
+    "wind_speed_m_s": 3.57,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 14.431285858154297,
+    "tg": 18.43401527404785,
+    "tnw": 13.249261856079102,
+    "windSpeed2m": 2.3874027729034424
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 1,
+    "day": 18,
+    "hour": 7,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 159.0,
+    "pressure_hpa": 1000.9,
+    "air_temperature_c": 21.1,
+    "relative_humidity_percent": 75.9,
+    "wind_speed_m_s": 1.83,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 20.573837280273438,
+    "tg": 24.933313369750977,
+    "tnw": 19.25310707092285,
+    "windSpeed2m": 1.041865348815918
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 11,
+    "day": 28,
+    "hour": 15,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 908.2,
+    "pressure_hpa": 863.2,
+    "air_temperature_c": 17.7,
+    "relative_humidity_percent": 38.4,
+    "wind_speed_m_s": 5.72,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 15.900253295898438,
+    "tg": 29.267053604125977,
+    "tnw": 11.824060440063477,
+    "windSpeed2m": 4.869664192199707
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 1,
+    "day": 20,
+    "hour": 2,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 941.7,
+    "pressure_hpa": 1018.6,
+    "air_temperature_c": 37.0,
+    "relative_humidity_percent": 19.5,
+    "wind_speed_m_s": 7.44,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 29.607080459594727,
+    "tg": 51.46025848388672,
+    "tnw": 22.30718421936035,
+    "windSpeed2m": 4.975428104400635
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 10,
+    "day": 7,
+    "hour": 12,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 1026.4,
+    "pressure_hpa": 1019.6,
+    "air_temperature_c": 10.1,
+    "relative_humidity_percent": 23.9,
+    "wind_speed_m_s": 6.26,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 8.526922225952148,
+    "tg": 19.4227237701416,
+    "tnw": 5.189111232757568,
+    "windSpeed2m": 4.186314582824707
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 2,
+    "day": 6,
+    "hour": 17,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 427.0,
+    "pressure_hpa": 913.2,
+    "air_temperature_c": 32.4,
+    "relative_humidity_percent": 26.6,
+    "wind_speed_m_s": 2.15,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 25.854738235473633,
+    "tg": 41.566490173339844,
+    "tnw": 20.430627822875977,
+    "windSpeed2m": 1.830380916595459
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 9,
+    "day": 19,
+    "hour": 23,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 304.8,
+    "pressure_hpa": 1012.7,
+    "air_temperature_c": 13.4,
+    "relative_humidity_percent": 75.5,
+    "wind_speed_m_s": 8.39,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 13.277570724487305,
+    "tg": 17.572839736938477,
+    "tnw": 12.032861709594727,
+    "windSpeed2m": 5.610731601715088
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 12,
+    "day": 30,
+    "hour": 15,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 118.1,
+    "pressure_hpa": 867.8,
+    "air_temperature_c": 10.3,
+    "relative_humidity_percent": 78.8,
+    "wind_speed_m_s": 3.0,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 9.730278968811035,
+    "tg": 12.080347061157227,
+    "tnw": 8.977441787719727,
+    "windSpeed2m": 2.006220817565918
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 12,
+    "day": 7,
+    "hour": 4,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 586.8,
+    "pressure_hpa": 927.4,
+    "air_temperature_c": 12.4,
+    "relative_humidity_percent": 40.2,
+    "wind_speed_m_s": 2.34,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 14.777689933776855,
+    "tg": 27.7443790435791,
+    "tnw": 11.412591934204102,
+    "windSpeed2m": 1.332221269607544
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 16,
+    "hour": 13,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 509.7,
+    "pressure_hpa": 1013.1,
+    "air_temperature_c": 35.8,
+    "relative_humidity_percent": 21.9,
+    "wind_speed_m_s": 7.76,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 26.742897033691406,
+    "tg": 43.382835388183594,
+    "tnw": 20.69475746154785,
+    "windSpeed2m": 5.189424991607666
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 5,
+    "day": 9,
+    "hour": 10,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 854.0,
+    "pressure_hpa": 1006.1,
+    "air_temperature_c": 36.5,
+    "relative_humidity_percent": 71.0,
+    "wind_speed_m_s": 0.0,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 48.36408233642578,
+    "tg": 77.47823333740234,
+    "tnw": 41.740623474121094,
+    "windSpeed2m": 0.12999999523162842
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 1,
+    "day": 14,
+    "hour": 18,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 85.9,
+    "pressure_hpa": 864.7,
+    "air_temperature_c": 28.7,
+    "relative_humidity_percent": 79.7,
+    "wind_speed_m_s": 5.43,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 26.982830047607422,
+    "tg": 29.985010147094727,
+    "tnw": 25.8797550201416,
+    "windSpeed2m": 4.265346527099609
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 5,
+    "day": 24,
+    "hour": 14,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 636.4,
+    "pressure_hpa": 1005.8,
+    "air_temperature_c": 40.5,
+    "relative_humidity_percent": 11.9,
+    "wind_speed_m_s": 2.33,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 28.46738052368164,
+    "tg": 49.00914764404297,
+    "tnw": 20.879358291625977,
+    "windSpeed2m": 1.5581648349761963
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 2,
+    "day": 4,
+    "hour": 7,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 420.6,
+    "pressure_hpa": 1004.4,
+    "air_temperature_c": 17.1,
+    "relative_humidity_percent": 56.3,
+    "wind_speed_m_s": 5.49,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 16.284820556640625,
+    "tg": 24.21709632873535,
+    "tnw": 13.902002334594727,
+    "windSpeed2m": 3.67138409614563
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 4,
+    "hour": 2,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 741.4,
+    "pressure_hpa": 926.9,
+    "air_temperature_c": 33.1,
+    "relative_humidity_percent": 65.5,
+    "wind_speed_m_s": 8.24,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 32.46039581298828,
+    "tg": 45.06877899169922,
+    "tnw": 28.766626358032227,
+    "windSpeed2m": 5.510419845581055
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 9,
+    "day": 6,
+    "hour": 2,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 869.8,
+    "pressure_hpa": 1018.4,
+    "air_temperature_c": 40.3,
+    "relative_humidity_percent": 21.4,
+    "wind_speed_m_s": 1.63,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 36.32053756713867,
+    "tg": 64.02104949951172,
+    "tnw": 27.837610244750977,
+    "windSpeed2m": 1.0057651996612549
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 8,
+    "day": 22,
+    "hour": 11,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 48.3,
+    "pressure_hpa": 1011.5,
+    "air_temperature_c": 23.9,
+    "relative_humidity_percent": 60.3,
+    "wind_speed_m_s": 4.38,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 20.32183074951172,
+    "tg": 24.3195743560791,
+    "tnw": 18.6684513092041,
+    "windSpeed2m": 2.9290826320648193
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 12,
+    "day": 19,
+    "hour": 20,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 656.2,
+    "pressure_hpa": 1017.6,
+    "air_temperature_c": 41.2,
+    "relative_humidity_percent": 78.8,
+    "wind_speed_m_s": 7.43,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 40.86851501464844,
+    "tg": 50.721031188964844,
+    "tnw": 38.00615692138672,
+    "windSpeed2m": 5.836376667022705
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 12,
+    "day": 4,
+    "hour": 6,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 764.3,
+    "pressure_hpa": 1001.2,
+    "air_temperature_c": 34.7,
+    "relative_humidity_percent": 67.9,
+    "wind_speed_m_s": 1.08,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 39.17765426635742,
+    "tg": 60.06658172607422,
+    "tnw": 33.84905242919922,
+    "windSpeed2m": 0.6663965582847595
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 6,
+    "day": 19,
+    "hour": 15,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 709.7,
+    "pressure_hpa": 1005.5,
+    "air_temperature_c": 24.7,
+    "relative_humidity_percent": 60.0,
+    "wind_speed_m_s": 6.61,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 22.740875244140625,
+    "tg": 31.441125869750977,
+    "tnw": 19.9752140045166,
+    "windSpeed2m": 4.420373439788818
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 6,
+    "day": 26,
+    "hour": 6,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 754.9,
+    "pressure_hpa": 877.2,
+    "air_temperature_c": 11.9,
+    "relative_humidity_percent": 33.0,
+    "wind_speed_m_s": 5.17,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 12.254646301269531,
+    "tg": 25.3033390045166,
+    "tnw": 8.577112197875977,
+    "windSpeed2m": 4.061112880706787
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 18,
+    "hour": 10,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 760.5,
+    "pressure_hpa": 1015.9,
+    "air_temperature_c": 21.9,
+    "relative_humidity_percent": 34.7,
+    "wind_speed_m_s": 4.81,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 20.38651466369629,
+    "tg": 35.052452087402344,
+    "tnw": 15.980035781860352,
+    "windSpeed2m": 3.778327226638794
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 23,
+    "hour": 12,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 814.3,
+    "pressure_hpa": 865.2,
+    "air_temperature_c": 24.0,
+    "relative_humidity_percent": 77.0,
+    "wind_speed_m_s": 0.75,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 26.461566925048828,
+    "tg": 38.82518768310547,
+    "tnw": 23.2807559967041,
+    "windSpeed2m": 0.67009037733078
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 2,
+    "day": 25,
+    "hour": 20,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 399.9,
+    "pressure_hpa": 866.6,
+    "air_temperature_c": 38.8,
+    "relative_humidity_percent": 60.5,
+    "wind_speed_m_s": 1.59,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 36.779579162597656,
+    "tg": 49.79485321044922,
+    "tnw": 32.772300720214844,
+    "windSpeed2m": 1.2489689588546753
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 28,
+    "hour": 22,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 188.0,
+    "pressure_hpa": 1007.9,
+    "air_temperature_c": 31.7,
+    "relative_humidity_percent": 72.5,
+    "wind_speed_m_s": 0.3,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 32.40666198730469,
+    "tg": 40.365684509277344,
+    "tnw": 30.233606338500977,
+    "windSpeed2m": 0.17079760134220123
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 5,
+    "day": 17,
+    "hour": 22,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 930.6,
+    "pressure_hpa": 1007.0,
+    "air_temperature_c": 7.0,
+    "relative_humidity_percent": 87.4,
+    "wind_speed_m_s": 6.48,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 12.54422664642334,
+    "tg": 22.9554386138916,
+    "tnw": 10.361627578735352,
+    "windSpeed2m": 4.333436965942383
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 9,
+    "hour": 16,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 65.9,
+    "pressure_hpa": 1017.4,
+    "air_temperature_c": 19.2,
+    "relative_humidity_percent": 37.6,
+    "wind_speed_m_s": 3.66,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 13.869964599609375,
+    "tg": 19.263147354125977,
+    "tnw": 11.567621231079102,
+    "windSpeed2m": 2.8749849796295166
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 5,
+    "day": 5,
+    "hour": 5,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 683.7,
+    "pressure_hpa": 925.8,
+    "air_temperature_c": 19.1,
+    "relative_humidity_percent": 65.2,
+    "wind_speed_m_s": 1.67,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 23.866369247436523,
+    "tg": 39.33293914794922,
+    "tnw": 20.128259658813477,
+    "windSpeed2m": 1.0304465293884277
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 13,
+    "hour": 19,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 912.3,
+    "pressure_hpa": 922.6,
+    "air_temperature_c": 36.2,
+    "relative_humidity_percent": 70.0,
+    "wind_speed_m_s": 8.82,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 35.027244567871094,
+    "tg": 45.97191619873047,
+    "tnw": 31.7326602935791,
+    "windSpeed2m": 5.898289203643799
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 2,
+    "day": 12,
+    "hour": 2,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 42.7,
+    "pressure_hpa": 874.3,
+    "air_temperature_c": 11.2,
+    "relative_humidity_percent": 92.6,
+    "wind_speed_m_s": 0.58,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 10.846901893615723,
+    "tg": 11.066034317016602,
+    "tnw": 10.733850479125977,
+    "windSpeed2m": 0.3578796088695526
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 8,
+    "day": 15,
+    "hour": 20,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 598.2,
+    "pressure_hpa": 995.3,
+    "air_temperature_c": 35.2,
+    "relative_humidity_percent": 60.5,
+    "wind_speed_m_s": 0.85,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 34.550472259521484,
+    "tg": 49.09355926513672,
+    "tnw": 30.302515029907227,
+    "windSpeed2m": 0.6676877737045288
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 9,
+    "day": 15,
+    "hour": 18,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 426.9,
+    "pressure_hpa": 1016.7,
+    "air_temperature_c": 38.1,
+    "relative_humidity_percent": 18.3,
+    "wind_speed_m_s": 6.79,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 27.213415145874023,
+    "tg": 43.544761657714844,
+    "tnw": 20.992090225219727,
+    "windSpeed2m": 5.333646774291992
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 8,
+    "hour": 23,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 935.8,
+    "pressure_hpa": 916.4,
+    "air_temperature_c": 23.5,
+    "relative_humidity_percent": 67.3,
+    "wind_speed_m_s": 2.96,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 27.37424087524414,
+    "tg": 44.63072967529297,
+    "tnw": 22.997278213500977,
+    "windSpeed2m": 2.325124502182007
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 9,
+    "day": 5,
+    "hour": 22,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 375.4,
+    "pressure_hpa": 1004.7,
+    "air_temperature_c": 10.2,
+    "relative_humidity_percent": 29.2,
+    "wind_speed_m_s": 4.31,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 8.456975936889648,
+    "tg": 16.618555068969727,
+    "tnw": 5.876092433929443,
+    "windSpeed2m": 2.882270574569702
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 4,
+    "hour": 8,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 113.2,
+    "pressure_hpa": 993.1,
+    "air_temperature_c": 10.6,
+    "relative_humidity_percent": 95.8,
+    "wind_speed_m_s": 3.57,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 10.978845596313477,
+    "tg": 12.103937149047852,
+    "tnw": 10.711511611938477,
+    "windSpeed2m": 2.804288625717163
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 2,
+    "day": 19,
+    "hour": 3,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 669.2,
+    "pressure_hpa": 994.0,
+    "air_temperature_c": 23.9,
+    "relative_humidity_percent": 70.8,
+    "wind_speed_m_s": 5.58,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 25.10790252685547,
+    "tg": 36.00847625732422,
+    "tnw": 22.1660099029541,
+    "windSpeed2m": 3.7315709590911865
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 9,
+    "day": 30,
+    "hour": 0,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 174.3,
+    "pressure_hpa": 993.5,
+    "air_temperature_c": 37.4,
+    "relative_humidity_percent": 56.3,
+    "wind_speed_m_s": 8.51,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 32.510894775390625,
+    "tg": 39.94268035888672,
+    "tnw": 29.6890811920166,
+    "windSpeed2m": 5.690979957580566
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 4,
+    "hour": 9,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 153.1,
+    "pressure_hpa": 1009.9,
+    "air_temperature_c": 18.6,
+    "relative_humidity_percent": 89.2,
+    "wind_speed_m_s": 8.36,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 18.42002296447754,
+    "tg": 20.521753311157227,
+    "tnw": 17.7938175201416,
+    "windSpeed2m": 5.590668678283691
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 9,
+    "day": 16,
+    "hour": 16,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 983.5,
+    "pressure_hpa": 927.0,
+    "air_temperature_c": 29.3,
+    "relative_humidity_percent": 49.9,
+    "wind_speed_m_s": 2.22,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 28.745759963989258,
+    "tg": 46.63079071044922,
+    "tnw": 23.55657386779785,
+    "windSpeed2m": 1.7438433170318604
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "hour": 20,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 925.9,
+    "pressure_hpa": 1006.4,
+    "air_temperature_c": 36.9,
+    "relative_humidity_percent": 42.9,
+    "wind_speed_m_s": 5.93,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 31.21961784362793,
+    "tg": 44.253501892089844,
+    "tnw": 26.684167861938477,
+    "windSpeed2m": 4.658103942871094
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 9,
+    "day": 1,
+    "hour": 9,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 737.1,
+    "pressure_hpa": 1011.9,
+    "air_temperature_c": 8.3,
+    "relative_humidity_percent": 33.6,
+    "wind_speed_m_s": 0.3,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 23.422868728637695,
+    "tg": 42.563926696777344,
+    "tnw": 20.114404678344727,
+    "windSpeed2m": 0.1851101666688919
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 14,
+    "hour": 8,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 386.4,
+    "pressure_hpa": 1018.8,
+    "air_temperature_c": 22.9,
+    "relative_humidity_percent": 51.1,
+    "wind_speed_m_s": 3.84,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 20.788408279418945,
+    "tg": 29.9005069732666,
+    "tnw": 17.8832950592041,
+    "windSpeed2m": 3.0163776874542236
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 5,
+    "day": 18,
+    "hour": 7,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 540.4,
+    "pressure_hpa": 997.3,
+    "air_temperature_c": 30.2,
+    "relative_humidity_percent": 89.6,
+    "wind_speed_m_s": 0.78,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 36.14756774902344,
+    "tg": 50.820701599121094,
+    "tnw": 32.804893493652344,
+    "windSpeed2m": 0.44407373666763306
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 15,
+    "hour": 1,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 231.8,
+    "pressure_hpa": 913.1,
+    "air_temperature_c": 13.8,
+    "relative_humidity_percent": 47.8,
+    "wind_speed_m_s": 7.79,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 10.932778358459473,
+    "tg": 16.587976455688477,
+    "tnw": 8.907403945922852,
+    "windSpeed2m": 6.119162082672119
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 7,
+    "hour": 12,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 87.8,
+    "pressure_hpa": 1011.9,
+    "air_temperature_c": 17.1,
+    "relative_humidity_percent": 68.3,
+    "wind_speed_m_s": 8.81,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 14.913253784179688,
+    "tg": 17.7601261138916,
+    "tnw": 13.787469863891602,
+    "windSpeed2m": 5.891602516174316
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 5,
+    "day": 6,
+    "hour": 11,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 846.8,
+    "pressure_hpa": 877.1,
+    "air_temperature_c": 14.7,
+    "relative_humidity_percent": 95.9,
+    "wind_speed_m_s": 2.83,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 16.896785736083984,
+    "tg": 23.050256729125977,
+    "tnw": 15.452478408813477,
+    "windSpeed2m": 2.2230074405670166
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 4,
+    "hour": 1,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 708.2,
+    "pressure_hpa": 999.6,
+    "air_temperature_c": 32.1,
+    "relative_humidity_percent": 13.5,
+    "wind_speed_m_s": 2.34,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 26.979488372802734,
+    "tg": 49.23070526123047,
+    "tnw": 19.8904972076416,
+    "windSpeed2m": 1.332221269607544
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 23,
+    "hour": 4,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 975.3,
+    "pressure_hpa": 1013.7,
+    "air_temperature_c": 9.1,
+    "relative_humidity_percent": 75.4,
+    "wind_speed_m_s": 8.01,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 13.004691123962402,
+    "tg": 23.323572158813477,
+    "tnw": 10.614252090454102,
+    "windSpeed2m": 6.291975498199463
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 12,
+    "day": 12,
+    "hour": 4,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 291.8,
+    "pressure_hpa": 1012.1,
+    "air_temperature_c": 19.6,
+    "relative_humidity_percent": 69.2,
+    "wind_speed_m_s": 4.45,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 18.939666748046875,
+    "tg": 24.837915420532227,
+    "tnw": 17.160120010375977,
+    "windSpeed2m": 2.9758942127227783
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 2,
+    "day": 7,
+    "hour": 23,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 906.1,
+    "pressure_hpa": 1004.9,
+    "air_temperature_c": 34.1,
+    "relative_humidity_percent": 94.5,
+    "wind_speed_m_s": 2.28,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 40.6700553894043,
+    "tg": 58.87981414794922,
+    "tnw": 36.405845642089844,
+    "windSpeed2m": 1.298061728477478
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 31,
+    "hour": 15,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 392.7,
+    "pressure_hpa": 873.8,
+    "air_temperature_c": 33.2,
+    "relative_humidity_percent": 47.6,
+    "wind_speed_m_s": 4.03,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 28.683513641357422,
+    "tg": 40.237449645996094,
+    "tnw": 24.7371768951416,
+    "windSpeed2m": 3.4309000968933105
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 11,
+    "day": 2,
+    "hour": 23,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 172.1,
+    "pressure_hpa": 1003.1,
+    "air_temperature_c": 5.6,
+    "relative_humidity_percent": 81.0,
+    "wind_speed_m_s": 8.39,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 5.455084323883057,
+    "tg": 7.518365383148193,
+    "tnw": 4.844872951507568,
+    "windSpeed2m": 5.610731601715088
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 5,
+    "day": 2,
+    "hour": 20,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 517.8,
+    "pressure_hpa": 1008.1,
+    "air_temperature_c": 12.1,
+    "relative_humidity_percent": 39.5,
+    "wind_speed_m_s": 4.52,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 10.607431411743164,
+    "tg": 19.885034561157227,
+    "tnw": 7.743463039398193,
+    "windSpeed2m": 3.8480563163757324
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 1,
+    "day": 8,
+    "hour": 14,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 1010.6,
+    "pressure_hpa": 994.6,
+    "air_temperature_c": 12.8,
+    "relative_humidity_percent": 42.2,
+    "wind_speed_m_s": 6.75,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 12.522246360778809,
+    "tg": 24.138635635375977,
+    "tnw": 9.163599014282227,
+    "windSpeed2m": 4.5139970779418945
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 29,
+    "hour": 18,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 673.4,
+    "pressure_hpa": 876.5,
+    "air_temperature_c": 10.9,
+    "relative_humidity_percent": 97.7,
+    "wind_speed_m_s": 0.0,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 24.232337951660156,
+    "tg": 41.864891052246094,
+    "tnw": 21.099084854125977,
+    "windSpeed2m": 0.12999999523162842
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 26,
+    "hour": 3,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 651.0,
+    "pressure_hpa": 1006.2,
+    "air_temperature_c": 32.7,
+    "relative_humidity_percent": 30.6,
+    "wind_speed_m_s": 1.27,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 31.443763732910156,
+    "tg": 52.662071228027344,
+    "tnw": 25.201929092407227,
+    "windSpeed2m": 0.7230431437492371
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 5,
+    "day": 20,
+    "hour": 18,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 978.7,
+    "pressure_hpa": 996.1,
+    "air_temperature_c": 24.9,
+    "relative_humidity_percent": 36.2,
+    "wind_speed_m_s": 8.68,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 19.890779495239258,
+    "tg": 30.6989688873291,
+    "tnw": 16.087121963500977,
+    "windSpeed2m": 6.818270683288574
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 10,
+    "hour": 3,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 117.5,
+    "pressure_hpa": 915.7,
+    "air_temperature_c": 36.7,
+    "relative_humidity_percent": 56.8,
+    "wind_speed_m_s": 7.45,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 31.65166473388672,
+    "tg": 38.47563934326172,
+    "tnw": 28.98076820373535,
+    "windSpeed2m": 4.982115268707275
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 11,
+    "day": 3,
+    "hour": 14,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 986.2,
+    "pressure_hpa": 924.7,
+    "air_temperature_c": 7.0,
+    "relative_humidity_percent": 20.3,
+    "wind_speed_m_s": 8.87,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 5.776483535766602,
+    "tg": 17.23613929748535,
+    "tnw": 2.3275084495544434,
+    "windSpeed2m": 6.428795337677002
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 1,
+    "day": 25,
+    "hour": 20,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 899.1,
+    "pressure_hpa": 921.2,
+    "air_temperature_c": 8.8,
+    "relative_humidity_percent": 59.9,
+    "wind_speed_m_s": 6.53,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 10.071916580200195,
+    "tg": 19.923974990844727,
+    "tnw": 7.438745021820068,
+    "windSpeed2m": 5.12941312789917
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 11,
+    "day": 2,
+    "hour": 10,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 70.5,
+    "pressure_hpa": 914.6,
+    "air_temperature_c": 29.5,
+    "relative_humidity_percent": 59.8,
+    "wind_speed_m_s": 1.17,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 27.414695739746094,
+    "tg": 37.212547302246094,
+    "tnw": 24.317407608032227,
+    "windSpeed2m": 0.9190525412559509
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 10,
+    "day": 6,
+    "hour": 19,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 827.3,
+    "pressure_hpa": 1008.6,
+    "air_temperature_c": 38.8,
+    "relative_humidity_percent": 13.6,
+    "wind_speed_m_s": 0.0,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 37.43257141113281,
+    "tg": 66.37053680419922,
+    "tnw": 28.9692325592041,
+    "windSpeed2m": 0.12999999523162842
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 10,
+    "hour": 7,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 422.4,
+    "pressure_hpa": 992.1,
+    "air_temperature_c": 17.4,
+    "relative_humidity_percent": 48.6,
+    "wind_speed_m_s": 6.37,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 15.487772941589355,
+    "tg": 23.651819229125977,
+    "tnw": 12.882013320922852,
+    "windSpeed2m": 5.003730773925781
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 8,
+    "day": 7,
+    "hour": 18,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 365.2,
+    "pressure_hpa": 920.4,
+    "air_temperature_c": 5.7,
+    "relative_humidity_percent": 93.0,
+    "wind_speed_m_s": 8.74,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 7.083843231201172,
+    "tg": 10.401361465454102,
+    "tnw": 6.333673000335693,
+    "windSpeed2m": 6.865401268005371
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 1,
+    "day": 8,
+    "hour": 4,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 446.8,
+    "pressure_hpa": 1016.2,
+    "air_temperature_c": 36.1,
+    "relative_humidity_percent": 15.4,
+    "wind_speed_m_s": 0.3,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 32.834808349609375,
+    "tg": 53.751853942871094,
+    "tnw": 26.392053604125977,
+    "windSpeed2m": 0.1851101666688919
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 6,
+    "day": 6,
+    "hour": 15,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 715.6,
+    "pressure_hpa": 1013.7,
+    "air_temperature_c": 39.6,
+    "relative_humidity_percent": 88.6,
+    "wind_speed_m_s": 8.78,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 40.302337646484375,
+    "tg": 48.111534118652344,
+    "tnw": 38.171470642089844,
+    "windSpeed2m": 6.89682149887085
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 2,
+    "day": 4,
+    "hour": 13,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 742.7,
+    "pressure_hpa": 1007.8,
+    "air_temperature_c": 8.9,
+    "relative_humidity_percent": 29.7,
+    "wind_speed_m_s": 3.77,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 8.615959167480469,
+    "tg": 19.8895206451416,
+    "tnw": 5.354363918304443,
+    "windSpeed2m": 3.2095515727996826
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 21,
+    "hour": 16,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 69.3,
+    "pressure_hpa": 1015.9,
+    "air_temperature_c": 38.0,
+    "relative_humidity_percent": 64.6,
+    "wind_speed_m_s": 5.04,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 33.917232513427734,
+    "tg": 39.16735076904297,
+    "tnw": 31.833948135375977,
+    "windSpeed2m": 3.9589955806732178
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 10,
+    "day": 11,
+    "hour": 1,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 356.6,
+    "pressure_hpa": 872.7,
+    "air_temperature_c": 37.7,
+    "relative_humidity_percent": 34.8,
+    "wind_speed_m_s": 5.27,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 30.020889282226562,
+    "tg": 43.76995086669922,
+    "tnw": 24.995569229125977,
+    "windSpeed2m": 4.139664173126221
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 1,
+    "day": 1,
+    "hour": 21,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 945.7,
+    "pressure_hpa": 1014.6,
+    "air_temperature_c": 22.6,
+    "relative_humidity_percent": 71.3,
+    "wind_speed_m_s": 2.2,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 24.268014907836914,
+    "tg": 36.128868103027344,
+    "tnw": 21.11748695373535,
+    "windSpeed2m": 1.594515323638916
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 8,
+    "day": 27,
+    "hour": 0,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 114.7,
+    "pressure_hpa": 996.8,
+    "air_temperature_c": 38.5,
+    "relative_humidity_percent": 26.5,
+    "wind_speed_m_s": 7.19,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 27.890457153320312,
+    "tg": 39.63469696044922,
+    "tnw": 23.019311904907227,
+    "windSpeed2m": 4.8082427978515625
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 1,
+    "day": 30,
+    "hour": 23,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 67.6,
+    "pressure_hpa": 924.5,
+    "air_temperature_c": 14.0,
+    "relative_humidity_percent": 66.9,
+    "wind_speed_m_s": 5.11,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 11.890055656433105,
+    "tg": 14.760461807250977,
+    "tnw": 10.768518447875977,
+    "windSpeed2m": 4.013981819152832
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 5,
+    "day": 10,
+    "hour": 10,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 853.6,
+    "pressure_hpa": 862.5,
+    "air_temperature_c": 15.1,
+    "relative_humidity_percent": 51.8,
+    "wind_speed_m_s": 2.3,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 20.731311798095703,
+    "tg": 39.006736755371094,
+    "tnw": 16.314233779907227,
+    "windSpeed2m": 1.3094482421875
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 31,
+    "hour": 3,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 256.3,
+    "pressure_hpa": 1000.1,
+    "air_temperature_c": 31.8,
+    "relative_humidity_percent": 15.4,
+    "wind_speed_m_s": 0.64,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 24.58222770690918,
+    "tg": 39.17473602294922,
+    "tnw": 19.3818302154541,
+    "windSpeed2m": 0.364368200302124
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 8,
+    "day": 16,
+    "hour": 13,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 520.1,
+    "pressure_hpa": 1012.2,
+    "air_temperature_c": 15.9,
+    "relative_humidity_percent": 30.2,
+    "wind_speed_m_s": 4.39,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 13.359804153442383,
+    "tg": 24.8422794342041,
+    "tnw": 9.716211318969727,
+    "windSpeed2m": 3.737382173538208
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 20,
+    "hour": 4,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 528.3,
+    "pressure_hpa": 874.3,
+    "air_temperature_c": 36.4,
+    "relative_humidity_percent": 61.1,
+    "wind_speed_m_s": 7.95,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 33.711002349853516,
+    "tg": 44.681907653808594,
+    "tnw": 30.19231605529785,
+    "windSpeed2m": 6.244844436645508
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 10,
+    "day": 4,
+    "hour": 8,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 687.4,
+    "pressure_hpa": 875.7,
+    "air_temperature_c": 33.5,
+    "relative_humidity_percent": 34.2,
+    "wind_speed_m_s": 1.59,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 31.833106994628906,
+    "tg": 53.73058319091797,
+    "tnw": 25.33855628967285,
+    "windSpeed2m": 0.981083869934082
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 8,
+    "day": 19,
+    "hour": 19,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 409.0,
+    "pressure_hpa": 1013.0,
+    "air_temperature_c": 31.5,
+    "relative_humidity_percent": 34.2,
+    "wind_speed_m_s": 6.03,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 25.484344482421875,
+    "tg": 38.589378356933594,
+    "tnw": 20.88067054748535,
+    "windSpeed2m": 4.032504081726074
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 3,
+    "hour": 11,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 320.9,
+    "pressure_hpa": 1009.3,
+    "air_temperature_c": 17.3,
+    "relative_humidity_percent": 95.3,
+    "wind_speed_m_s": 8.81,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 19.016277313232422,
+    "tg": 24.376367568969727,
+    "tnw": 17.730005264282227,
+    "windSpeed2m": 5.891602516174316
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 6,
+    "day": 27,
+    "hour": 22,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 658.0,
+    "pressure_hpa": 1011.2,
+    "air_temperature_c": 35.1,
+    "relative_humidity_percent": 47.2,
+    "wind_speed_m_s": 0.3,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 40.374298095703125,
+    "tg": 64.37483978271484,
+    "tnw": 34.270469665527344,
+    "windSpeed2m": 0.1851101666688919
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 4,
+    "hour": 1,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 228.9,
+    "pressure_hpa": 1014.2,
+    "air_temperature_c": 22.7,
+    "relative_humidity_percent": 80.2,
+    "wind_speed_m_s": 6.13,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 22.068775177001953,
+    "tg": 26.089258193969727,
+    "tnw": 20.82988929748535,
+    "windSpeed2m": 4.815207004547119
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 1,
+    "day": 18,
+    "hour": 9,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 440.6,
+    "pressure_hpa": 1018.8,
+    "air_temperature_c": 13.4,
+    "relative_humidity_percent": 92.6,
+    "wind_speed_m_s": 4.63,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 15.971562385559082,
+    "tg": 21.65886878967285,
+    "tnw": 14.713983535766602,
+    "windSpeed2m": 3.0962677001953125
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 5,
+    "day": 16,
+    "hour": 13,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 270.2,
+    "pressure_hpa": 1019.6,
+    "air_temperature_c": 26.9,
+    "relative_humidity_percent": 59.7,
+    "wind_speed_m_s": 2.32,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 25.000099182128906,
+    "tg": 33.53740692138672,
+    "tnw": 22.289453506469727,
+    "windSpeed2m": 1.6814887523651123
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 28,
+    "hour": 8,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 550.8,
+    "pressure_hpa": 1005.0,
+    "air_temperature_c": 31.7,
+    "relative_humidity_percent": 41.4,
+    "wind_speed_m_s": 0.3,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 35.466766357421875,
+    "tg": 56.078819274902344,
+    "tnw": 30.1157169342041,
+    "windSpeed2m": 0.1851101666688919
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 12,
+    "day": 24,
+    "hour": 12,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 95.6,
+    "pressure_hpa": 1000.7,
+    "air_temperature_c": 38.6,
+    "relative_humidity_percent": 27.3,
+    "wind_speed_m_s": 8.45,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 28.01117515563965,
+    "tg": 39.382286071777344,
+    "tnw": 23.249597549438477,
+    "windSpeed2m": 5.650855541229248
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 6,
+    "day": 11,
+    "hour": 18,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 97.7,
+    "pressure_hpa": 1014.5,
+    "air_temperature_c": 5.3,
+    "relative_humidity_percent": 37.4,
+    "wind_speed_m_s": 1.92,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 2.6675891876220703,
+    "tg": 6.000543117523193,
+    "tnw": 1.339257836341858,
+    "windSpeed2m": 1.2839813232421875
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 11,
+    "day": 10,
+    "hour": 4,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 982.2,
+    "pressure_hpa": 916.3,
+    "air_temperature_c": 33.7,
+    "relative_humidity_percent": 84.5,
+    "wind_speed_m_s": 3.62,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 37.787139892578125,
+    "tg": 54.61547088623047,
+    "tnw": 33.56291961669922,
+    "windSpeed2m": 2.84356427192688
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 6,
+    "day": 15,
+    "hour": 22,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 692.3,
+    "pressure_hpa": 1004.9,
+    "air_temperature_c": 28.4,
+    "relative_humidity_percent": 68.6,
+    "wind_speed_m_s": 8.64,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 28.07893180847168,
+    "tg": 38.240196228027344,
+    "tnw": 25.129846572875977,
+    "windSpeed2m": 6.7868499755859375
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 6,
+    "hour": 8,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 756.7,
+    "pressure_hpa": 926.5,
+    "air_temperature_c": 31.1,
+    "relative_humidity_percent": 53.5,
+    "wind_speed_m_s": 0.64,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 36.81608963012695,
+    "tg": 60.852378845214844,
+    "tnw": 30.765161514282227,
+    "windSpeed2m": 0.364368200302124
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "hour": 14,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 686.3,
+    "pressure_hpa": 1012.1,
+    "air_temperature_c": 30.7,
+    "relative_humidity_percent": 40.9,
+    "wind_speed_m_s": 4.55,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 26.714824676513672,
+    "tg": 40.582420349121094,
+    "tnw": 22.1833438873291,
+    "windSpeed2m": 4.065215110778809
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 8,
+    "day": 3,
+    "hour": 23,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 243.8,
+    "pressure_hpa": 875.6,
+    "air_temperature_c": 33.7,
+    "relative_humidity_percent": 53.3,
+    "wind_speed_m_s": 5.99,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 29.039358139038086,
+    "tg": 37.65410614013672,
+    "tnw": 25.912195205688477,
+    "windSpeed2m": 4.705235004425049
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 12,
+    "day": 15,
+    "hour": 5,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 995.3,
+    "pressure_hpa": 921.2,
+    "air_temperature_c": 31.2,
+    "relative_humidity_percent": 17.6,
+    "wind_speed_m_s": 5.21,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 26.308202743530273,
+    "tg": 49.469444274902344,
+    "tnw": 18.99187660217285,
+    "windSpeed2m": 3.4841370582580566
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 2,
+    "day": 9,
+    "hour": 2,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 990.8,
+    "pressure_hpa": 1000.1,
+    "air_temperature_c": 6.9,
+    "relative_humidity_percent": 40.8,
+    "wind_speed_m_s": 7.48,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 10.01746940612793,
+    "tg": 22.6640567779541,
+    "tnw": 6.849511623382568,
+    "windSpeed2m": 5.002177715301514
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 1,
+    "day": 12,
+    "hour": 5,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 1044.1,
+    "pressure_hpa": 992.9,
+    "air_temperature_c": 21.6,
+    "relative_humidity_percent": 18.0,
+    "wind_speed_m_s": 5.27,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 20.393096923828125,
+    "tg": 40.310508728027344,
+    "tnw": 14.529993057250977,
+    "windSpeed2m": 3.524261474609375
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 1,
+    "day": 18,
+    "hour": 19,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 640.1,
+    "pressure_hpa": 1002.5,
+    "air_temperature_c": 24.5,
+    "relative_humidity_percent": 62.4,
+    "wind_speed_m_s": 1.33,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 25.974180221557617,
+    "tg": 39.565086364746094,
+    "tnw": 22.301660537719727,
+    "windSpeed2m": 1.1882935762405396
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 18,
+    "hour": 16,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 33.9,
+    "pressure_hpa": 996.6,
+    "air_temperature_c": 18.4,
+    "relative_humidity_percent": 26.7,
+    "wind_speed_m_s": 5.22,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 11.722572326660156,
+    "tg": 17.632715225219727,
+    "tnw": 9.080041885375977,
+    "windSpeed2m": 4.100388050079346
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 6,
+    "day": 6,
+    "hour": 5,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 655.5,
+    "pressure_hpa": 995.8,
+    "air_temperature_c": 10.1,
+    "relative_humidity_percent": 45.7,
+    "wind_speed_m_s": 0.3,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 23.735754013061523,
+    "tg": 41.303184509277344,
+    "tnw": 20.664453506469727,
+    "windSpeed2m": 0.17079760134220123
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 19,
+    "hour": 2,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 371.0,
+    "pressure_hpa": 1019.5,
+    "air_temperature_c": 30.3,
+    "relative_humidity_percent": 43.1,
+    "wind_speed_m_s": 2.97,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 26.247465133666992,
+    "tg": 37.726890563964844,
+    "tnw": 22.388696670532227,
+    "windSpeed2m": 2.332979679107666
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 12,
+    "day": 25,
+    "hour": 20,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 221.1,
+    "pressure_hpa": 1006.3,
+    "air_temperature_c": 6.6,
+    "relative_humidity_percent": 53.6,
+    "wind_speed_m_s": 0.3,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 8.909884452819824,
+    "tg": 14.367975234985352,
+    "tnw": 7.680413722991943,
+    "windSpeed2m": 0.2680361568927765
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 9,
+    "hour": 5,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 141.9,
+    "pressure_hpa": 1007.9,
+    "air_temperature_c": 11.1,
+    "relative_humidity_percent": 15.9,
+    "wind_speed_m_s": 8.18,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 5.762847900390625,
+    "tg": 11.924829483032227,
+    "tnw": 3.2398314476013184,
+    "windSpeed2m": 5.4702959060668945
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 5,
+    "day": 25,
+    "hour": 22,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 492.0,
+    "pressure_hpa": 1014.9,
+    "air_temperature_c": 25.7,
+    "relative_humidity_percent": 61.5,
+    "wind_speed_m_s": 2.68,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 25.861305236816406,
+    "tg": 37.12859344482422,
+    "tnw": 22.665124893188477,
+    "windSpeed2m": 1.7922240495681763
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 1,
+    "day": 30,
+    "hour": 18,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 1004.5,
+    "pressure_hpa": 918.6,
+    "air_temperature_c": 17.8,
+    "relative_humidity_percent": 97.4,
+    "wind_speed_m_s": 0.0,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 32.29881286621094,
+    "tg": 56.028343200683594,
+    "tnw": 27.5902042388916,
+    "windSpeed2m": 0.12999999523162842
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 11,
+    "day": 21,
+    "hour": 2,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 906.3,
+    "pressure_hpa": 999.9,
+    "air_temperature_c": 6.1,
+    "relative_humidity_percent": 27.1,
+    "wind_speed_m_s": 5.36,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 9.116732597351074,
+    "tg": 22.3719425201416,
+    "tnw": 5.760491847991943,
+    "windSpeed2m": 3.5844480991363525
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 11,
+    "day": 28,
+    "hour": 16,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 96.2,
+    "pressure_hpa": 1010.2,
+    "air_temperature_c": 14.2,
+    "relative_humidity_percent": 64.6,
+    "wind_speed_m_s": 8.99,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 11.951607704162598,
+    "tg": 14.851373672485352,
+    "tnw": 10.801904678344727,
+    "windSpeed2m": 7.061779975891113
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 10,
+    "day": 15,
+    "hour": 20,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 540.6,
+    "pressure_hpa": 996.0,
+    "air_temperature_c": 11.1,
+    "relative_humidity_percent": 95.6,
+    "wind_speed_m_s": 6.23,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 13.925122261047363,
+    "tg": 20.69402503967285,
+    "tnw": 12.394739151000977,
+    "windSpeed2m": 4.166252136230469
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 10,
+    "day": 7,
+    "hour": 17,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 844.4,
+    "pressure_hpa": 1018.7,
+    "air_temperature_c": 8.5,
+    "relative_humidity_percent": 19.4,
+    "wind_speed_m_s": 2.13,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 9.597149848937988,
+    "tg": 23.5693302154541,
+    "tnw": 5.761834621429443,
+    "windSpeed2m": 1.6731470823287964
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 10,
+    "day": 26,
+    "hour": 22,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 765.8,
+    "pressure_hpa": 873.5,
+    "air_temperature_c": 9.2,
+    "relative_humidity_percent": 74.4,
+    "wind_speed_m_s": 4.24,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 10.13002872467041,
+    "tg": 17.0093936920166,
+    "tnw": 8.297357559204102,
+    "windSpeed2m": 3.3305835723876953
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 2,
+    "day": 17,
+    "hour": 15,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 75.9,
+    "pressure_hpa": 1016.9,
+    "air_temperature_c": 12.6,
+    "relative_humidity_percent": 70.8,
+    "wind_speed_m_s": 3.81,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 10.967330932617188,
+    "tg": 13.160699844360352,
+    "tnw": 10.107416152954102,
+    "windSpeed2m": 2.547900438308716
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 11,
+    "hour": 21,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 631.9,
+    "pressure_hpa": 1013.6,
+    "air_temperature_c": 10.2,
+    "relative_humidity_percent": 22.9,
+    "wind_speed_m_s": 1.54,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 8.923598289489746,
+    "tg": 19.89556312561035,
+    "tnw": 5.606408596038818,
+    "windSpeed2m": 1.2096930742263794
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 2,
+    "day": 28,
+    "hour": 4,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 792.0,
+    "pressure_hpa": 1003.2,
+    "air_temperature_c": 6.2,
+    "relative_humidity_percent": 96.2,
+    "wind_speed_m_s": 4.32,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 11.961141586303711,
+    "tg": 21.15703773498535,
+    "tnw": 10.156763076782227,
+    "windSpeed2m": 3.3934249877929688
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 5,
+    "day": 24,
+    "hour": 18,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 453.2,
+    "pressure_hpa": 1005.3,
+    "air_temperature_c": 27.5,
+    "relative_humidity_percent": 76.8,
+    "wind_speed_m_s": 0.82,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 30.3817138671875,
+    "tg": 43.744041442871094,
+    "tnw": 26.9755802154541,
+    "windSpeed2m": 0.644122302532196
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 5,
+    "day": 11,
+    "hour": 1,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 472.6,
+    "pressure_hpa": 999.8,
+    "air_temperature_c": 18.2,
+    "relative_humidity_percent": 35.0,
+    "wind_speed_m_s": 2.97,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 16.388378143310547,
+    "tg": 27.60723304748535,
+    "tnw": 12.924188613891602,
+    "windSpeed2m": 2.332979679107666
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 9,
+    "day": 27,
+    "hour": 3,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 179.9,
+    "pressure_hpa": 874.8,
+    "air_temperature_c": 33.8,
+    "relative_humidity_percent": 95.1,
+    "wind_speed_m_s": 5.51,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 34.182342529296875,
+    "tg": 37.219322204589844,
+    "tnw": 33.36925506591797,
+    "windSpeed2m": 4.328187942504883
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 9,
+    "day": 28,
+    "hour": 4,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 920.5,
+    "pressure_hpa": 916.7,
+    "air_temperature_c": 6.3,
+    "relative_humidity_percent": 44.8,
+    "wind_speed_m_s": 0.0,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 29.378063201904297,
+    "tg": 54.05144500732422,
+    "tnw": 25.625391006469727,
+    "windSpeed2m": 0.12999999523162842
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 12,
+    "hour": 18,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 876.7,
+    "pressure_hpa": 1005.6,
+    "air_temperature_c": 30.8,
+    "relative_humidity_percent": 81.0,
+    "wind_speed_m_s": 1.81,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 33.44622039794922,
+    "tg": 47.35460662841797,
+    "tnw": 29.850427627563477,
+    "windSpeed2m": 1.6171513795852661
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 12,
+    "day": 6,
+    "hour": 0,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 518.1,
+    "pressure_hpa": 924.4,
+    "air_temperature_c": 30.6,
+    "relative_humidity_percent": 50.4,
+    "wind_speed_m_s": 6.53,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 27.513042449951172,
+    "tg": 39.444541931152344,
+    "tnw": 23.663049697875977,
+    "windSpeed2m": 4.3668742179870605
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 6,
+    "day": 8,
+    "hour": 1,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 80.1,
+    "pressure_hpa": 1012.6,
+    "air_temperature_c": 5.9,
+    "relative_humidity_percent": 22.3,
+    "wind_speed_m_s": 1.39,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 2.064970016479492,
+    "tg": 5.681909084320068,
+    "tnw": 0.4836975038051605,
+    "windSpeed2m": 0.7913621664047241
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 5,
+    "day": 23,
+    "hour": 3,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 187.1,
+    "pressure_hpa": 1003.7,
+    "air_temperature_c": 40.0,
+    "relative_humidity_percent": 17.5,
+    "wind_speed_m_s": 7.95,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 27.324161529541016,
+    "tg": 41.99706268310547,
+    "tnw": 21.321069717407227,
+    "windSpeed2m": 5.316485404968262
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 10,
+    "day": 14,
+    "hour": 20,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 532.3,
+    "pressure_hpa": 924.1,
+    "air_temperature_c": 37.6,
+    "relative_humidity_percent": 32.9,
+    "wind_speed_m_s": 4.29,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 30.44126319885254,
+    "tg": 46.61406707763672,
+    "tnw": 24.79778480529785,
+    "windSpeed2m": 3.6522481441497803
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 1,
+    "day": 14,
+    "hour": 19,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 445.8,
+    "pressure_hpa": 996.2,
+    "air_temperature_c": 23.6,
+    "relative_humidity_percent": 68.6,
+    "wind_speed_m_s": 7.2,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 22.79690933227539,
+    "tg": 30.260034561157227,
+    "tnw": 20.54986000061035,
+    "windSpeed2m": 4.814929962158203
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 10,
+    "day": 15,
+    "hour": 9,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 674.2,
+    "pressure_hpa": 1005.8,
+    "air_temperature_c": 36.9,
+    "relative_humidity_percent": 58.5,
+    "wind_speed_m_s": 7.01,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 34.85524368286133,
+    "tg": 48.13982391357422,
+    "tnw": 30.767541885375977,
+    "windSpeed2m": 4.687869548797607
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 12,
+    "day": 22,
+    "hour": 14,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 220.7,
+    "pressure_hpa": 1005.1,
+    "air_temperature_c": 28.7,
+    "relative_humidity_percent": 26.6,
+    "wind_speed_m_s": 0.0,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 25.58425521850586,
+    "tg": 37.255210876464844,
+    "tnw": 21.804590225219727,
+    "windSpeed2m": 0.12999999523162842
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 6,
+    "day": 22,
+    "hour": 2,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 1029.3,
+    "pressure_hpa": 994.3,
+    "air_temperature_c": 8.0,
+    "relative_humidity_percent": 20.7,
+    "wind_speed_m_s": 7.79,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 9.277734756469727,
+    "tg": 22.855859756469727,
+    "tnw": 5.580804347991943,
+    "windSpeed2m": 6.119162082672119
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 1,
+    "day": 4,
+    "hour": 3,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 505.9,
+    "pressure_hpa": 1019.0,
+    "air_temperature_c": 24.9,
+    "relative_humidity_percent": 39.5,
+    "wind_speed_m_s": 7.05,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 21.336688995361328,
+    "tg": 32.666343688964844,
+    "tnw": 17.590600967407227,
+    "windSpeed2m": 4.714619159698486
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 18,
+    "hour": 21,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 876.2,
+    "pressure_hpa": 869.8,
+    "air_temperature_c": 25.1,
+    "relative_humidity_percent": 32.5,
+    "wind_speed_m_s": 1.37,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 21.254629135131836,
+    "tg": 36.066734313964844,
+    "tnw": 16.4732608795166,
+    "windSpeed2m": 1.224031686782837
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 9,
+    "day": 6,
+    "hour": 0,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 206.2,
+    "pressure_hpa": 1015.8,
+    "air_temperature_c": 22.0,
+    "relative_humidity_percent": 44.6,
+    "wind_speed_m_s": 5.64,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 17.797632217407227,
+    "tg": 24.706750869750977,
+    "tnw": 15.223260879516602,
+    "windSpeed2m": 4.430304527282715
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 8,
+    "day": 10,
+    "hour": 23,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 336.9,
+    "pressure_hpa": 877.1,
+    "air_temperature_c": 17.4,
+    "relative_humidity_percent": 31.1,
+    "wind_speed_m_s": 6.51,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 13.19843864440918,
+    "tg": 22.482873916625977,
+    "tnw": 9.945520401000977,
+    "windSpeed2m": 4.353499412536621
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 11,
+    "day": 9,
+    "hour": 22,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 559.6,
+    "pressure_hpa": 997.0,
+    "air_temperature_c": 9.9,
+    "relative_humidity_percent": 10.6,
+    "wind_speed_m_s": 8.08,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 6.099586009979248,
+    "tg": 16.00530433654785,
+    "tnw": 2.7264647483825684,
+    "windSpeed2m": 6.346961498260498
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 7,
+    "hour": 2,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 252.9,
+    "pressure_hpa": 1001.4,
+    "air_temperature_c": 27.5,
+    "relative_humidity_percent": 39.3,
+    "wind_speed_m_s": 7.3,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 21.84917640686035,
+    "tg": 30.7369327545166,
+    "tnw": 18.5025577545166,
+    "windSpeed2m": 5.734259605407715
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 8,
+    "day": 25,
+    "hour": 22,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 327.1,
+    "pressure_hpa": 1006.9,
+    "air_temperature_c": 22.4,
+    "relative_humidity_percent": 83.7,
+    "wind_speed_m_s": 3.26,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 23.378894805908203,
+    "tg": 29.403833389282227,
+    "tnw": 21.797327041625977,
+    "windSpeed2m": 2.180093288421631
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 10,
+    "day": 2,
+    "hour": 5,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 158.6,
+    "pressure_hpa": 867.6,
+    "air_temperature_c": 25.0,
+    "relative_humidity_percent": 31.4,
+    "wind_speed_m_s": 8.0,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 17.930540084838867,
+    "tg": 26.693140029907227,
+    "tnw": 14.417016983032227,
+    "windSpeed2m": 5.3499226570129395
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 12,
+    "day": 1,
+    "hour": 23,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 823.3,
+    "pressure_hpa": 1017.4,
+    "air_temperature_c": 11.1,
+    "relative_humidity_percent": 57.8,
+    "wind_speed_m_s": 0.81,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 22.200359344482422,
+    "tg": 41.04265594482422,
+    "tnw": 18.402612686157227,
+    "windSpeed2m": 0.49979743361473083
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 10,
+    "hour": 17,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 442.7,
+    "pressure_hpa": 866.4,
+    "air_temperature_c": 26.2,
+    "relative_humidity_percent": 77.3,
+    "wind_speed_m_s": 2.91,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 26.69856834411621,
+    "tg": 35.343223571777344,
+    "tnw": 24.299890518188477,
+    "windSpeed2m": 2.4773993492126465
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 15,
+    "hour": 3,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 4.5,
+    "pressure_hpa": 926.4,
+    "air_temperature_c": 6.7,
+    "relative_humidity_percent": 79.4,
+    "wind_speed_m_s": 6.73,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 5.249236106872559,
+    "tg": 5.745263576507568,
+    "tnw": 4.900262355804443,
+    "windSpeed2m": 4.500622272491455
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 26,
+    "hour": 14,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 582.5,
+    "pressure_hpa": 925.6,
+    "air_temperature_c": 35.9,
+    "relative_humidity_percent": 14.7,
+    "wind_speed_m_s": 3.83,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 25.861631393432617,
+    "tg": 45.70647430419922,
+    "tnw": 18.75762367248535,
+    "windSpeed2m": 2.7759060859680176
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 7,
+    "hour": 4,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 978.0,
+    "pressure_hpa": 1008.0,
+    "air_temperature_c": 28.0,
+    "relative_humidity_percent": 83.9,
+    "wind_speed_m_s": 8.58,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 30.825971603393555,
+    "tg": 43.14330291748047,
+    "tnw": 27.7104434967041,
+    "windSpeed2m": 5.737791538238525
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 3,
+    "hour": 18,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 833.0,
+    "pressure_hpa": 1015.2,
+    "air_temperature_c": 6.6,
+    "relative_humidity_percent": 52.7,
+    "wind_speed_m_s": 8.62,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 7.3084869384765625,
+    "tg": 15.956293106079102,
+    "tnw": 4.938897609710693,
+    "windSpeed2m": 5.764541149139404
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 10,
+    "day": 25,
+    "hour": 20,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 401.4,
+    "pressure_hpa": 1003.0,
+    "air_temperature_c": 13.5,
+    "relative_humidity_percent": 73.5,
+    "wind_speed_m_s": 6.8,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 13.712443351745605,
+    "tg": 19.582483291625977,
+    "tnw": 12.065637588500977,
+    "windSpeed2m": 5.3415021896362305
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 5,
+    "day": 19,
+    "hour": 17,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 39.5,
+    "pressure_hpa": 1013.7,
+    "air_temperature_c": 21.4,
+    "relative_humidity_percent": 17.2,
+    "wind_speed_m_s": 0.0,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 13.420316696166992,
+    "tg": 18.735376358032227,
+    "tnw": 10.761774063110352,
+    "windSpeed2m": 0.12999999523162842
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 11,
+    "day": 15,
+    "hour": 0,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 262.5,
+    "pressure_hpa": 1012.5,
+    "air_temperature_c": 29.7,
+    "relative_humidity_percent": 16.5,
+    "wind_speed_m_s": 0.3,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 24.964794158935547,
+    "tg": 38.81658172607422,
+    "tnw": 20.3306827545166,
+    "windSpeed2m": 0.1851101666688919
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 11,
+    "day": 4,
+    "hour": 7,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 606.8,
+    "pressure_hpa": 870.1,
+    "air_temperature_c": 18.3,
+    "relative_humidity_percent": 48.9,
+    "wind_speed_m_s": 6.63,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 17.194747924804688,
+    "tg": 28.069421768188477,
+    "tnw": 13.929803848266602,
+    "windSpeed2m": 5.207964897155762
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 6,
+    "day": 15,
+    "hour": 19,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 864.7,
+    "pressure_hpa": 922.1,
+    "air_temperature_c": 12.8,
+    "relative_humidity_percent": 65.4,
+    "wind_speed_m_s": 8.13,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 12.743325233459473,
+    "tg": 20.321619033813477,
+    "tnw": 10.570001602172852,
+    "windSpeed2m": 6.386237144470215
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 9,
+    "day": 27,
+    "hour": 17,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 904.7,
+    "pressure_hpa": 1015.9,
+    "air_temperature_c": 14.8,
+    "relative_humidity_percent": 16.5,
+    "wind_speed_m_s": 2.05,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 13.876537322998047,
+    "tg": 30.111963272094727,
+    "tnw": 9.105920791625977,
+    "windSpeed2m": 1.8315802812576294
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 23,
+    "hour": 6,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 572.2,
+    "pressure_hpa": 1009.4,
+    "air_temperature_c": 8.7,
+    "relative_humidity_percent": 57.5,
+    "wind_speed_m_s": 2.59,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 12.041787147521973,
+    "tg": 22.097864151000977,
+    "tnw": 9.646020889282227,
+    "windSpeed2m": 1.7320373058319092
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 5,
+    "day": 7,
+    "hour": 12,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 557.5,
+    "pressure_hpa": 1009.9,
+    "air_temperature_c": 19.7,
+    "relative_humidity_percent": 32.6,
+    "wind_speed_m_s": 6.7,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 15.856979370117188,
+    "tg": 26.77471351623535,
+    "tnw": 12.188623428344727,
+    "windSpeed2m": 4.480559825897217
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 5,
+    "day": 8,
+    "hour": 8,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 616.7,
+    "pressure_hpa": 869.1,
+    "air_temperature_c": 7.8,
+    "relative_humidity_percent": 37.4,
+    "wind_speed_m_s": 7.04,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 8.027007102966309,
+    "tg": 17.968896865844727,
+    "tnw": 5.218896389007568,
+    "windSpeed2m": 4.7079315185546875
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 12,
+    "day": 25,
+    "hour": 4,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 649.3,
+    "pressure_hpa": 1005.7,
+    "air_temperature_c": 16.3,
+    "relative_humidity_percent": 68.9,
+    "wind_speed_m_s": 2.34,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 20.410465240478516,
+    "tg": 32.924400329589844,
+    "tnw": 17.422266006469727,
+    "windSpeed2m": 1.4438591003417969
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 10,
+    "day": 22,
+    "hour": 19,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 24.5,
+    "pressure_hpa": 918.1,
+    "air_temperature_c": 22.6,
+    "relative_humidity_percent": 25.1,
+    "wind_speed_m_s": 3.14,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 14.507633209228516,
+    "tg": 21.45965003967285,
+    "tnw": 11.365289688110352,
+    "windSpeed2m": 2.466517210006714
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 8,
+    "day": 23,
+    "hour": 19,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 500.7,
+    "pressure_hpa": 917.1,
+    "air_temperature_c": 25.4,
+    "relative_humidity_percent": 88.4,
+    "wind_speed_m_s": 1.9,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 27.862993240356445,
+    "tg": 37.38335418701172,
+    "tnw": 25.4947452545166,
+    "windSpeed2m": 1.6975622177124023
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 9,
+    "day": 1,
+    "hour": 12,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 14.5,
+    "pressure_hpa": 1015.7,
+    "air_temperature_c": 35.7,
+    "relative_humidity_percent": 62.5,
+    "wind_speed_m_s": 1.74,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 31.272066116333008,
+    "tg": 35.73320770263672,
+    "tnw": 29.364892959594727,
+    "windSpeed2m": 1.163608193397522
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 8,
+    "day": 4,
+    "hour": 0,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 882.1,
+    "pressure_hpa": 920.1,
+    "air_temperature_c": 9.7,
+    "relative_humidity_percent": 25.8,
+    "wind_speed_m_s": 8.36,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 10.143593788146973,
+    "tg": 23.250329971313477,
+    "tnw": 6.462182521820068,
+    "windSpeed2m": 5.590668678283691
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 9,
+    "day": 25,
+    "hour": 18,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 655.9,
+    "pressure_hpa": 1002.8,
+    "air_temperature_c": 21.8,
+    "relative_humidity_percent": 19.8,
+    "wind_speed_m_s": 0.58,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 22.206340789794922,
+    "tg": 42.27031707763672,
+    "tnw": 16.531824111938477,
+    "windSpeed2m": 0.45559871196746826
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 7,
+    "hour": 3,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 352.3,
+    "pressure_hpa": 875.3,
+    "air_temperature_c": 18.6,
+    "relative_humidity_percent": 70.7,
+    "wind_speed_m_s": 5.88,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 18.083974838256836,
+    "tg": 24.3587589263916,
+    "tnw": 16.21746253967285,
+    "windSpeed2m": 4.618828296661377
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 10,
+    "day": 10,
+    "hour": 21,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 1033.0,
+    "pressure_hpa": 870.1,
+    "air_temperature_c": 5.5,
+    "relative_humidity_percent": 41.6,
+    "wind_speed_m_s": 4.56,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 5.32443904876709,
+    "tg": 14.240381240844727,
+    "tnw": 2.7519469261169434,
+    "windSpeed2m": 3.8821098804473877
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 15,
+    "hour": 5,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 245.9,
+    "pressure_hpa": 1010.5,
+    "air_temperature_c": 29.8,
+    "relative_humidity_percent": 71.8,
+    "wind_speed_m_s": 0.3,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 31.74123764038086,
+    "tg": 41.16460418701172,
+    "tnw": 29.3261661529541,
+    "windSpeed2m": 0.17079760134220123
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 12,
+    "day": 12,
+    "hour": 12,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 83.2,
+    "pressure_hpa": 1010.4,
+    "air_temperature_c": 35.1,
+    "relative_humidity_percent": 88.8,
+    "wind_speed_m_s": 5.63,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 34.31743240356445,
+    "tg": 36.70623016357422,
+    "tnw": 33.52312469482422,
+    "windSpeed2m": 3.765007972717285
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 1,
+    "day": 8,
+    "hour": 23,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 600.0,
+    "pressure_hpa": 1004.7,
+    "air_temperature_c": 39.1,
+    "relative_humidity_percent": 60.8,
+    "wind_speed_m_s": 8.95,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 35.451927185058594,
+    "tg": 44.93431854248047,
+    "tnw": 32.221519470214844,
+    "windSpeed2m": 5.985225677490234
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 9,
+    "day": 13,
+    "hour": 22,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 334.9,
+    "pressure_hpa": 877.0,
+    "air_temperature_c": 31.1,
+    "relative_humidity_percent": 55.0,
+    "wind_speed_m_s": 6.58,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 27.373531341552734,
+    "tg": 37.163658142089844,
+    "tnw": 24.04400062561035,
+    "windSpeed2m": 5.168688774108887
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 19,
+    "hour": 7,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 546.9,
+    "pressure_hpa": 1001.0,
+    "air_temperature_c": 5.2,
+    "relative_humidity_percent": 45.1,
+    "wind_speed_m_s": 4.72,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 6.7557854652404785,
+    "tg": 15.158716201782227,
+    "tnw": 4.577203273773193,
+    "windSpeed2m": 3.156454086303711
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 8,
+    "day": 30,
+    "hour": 17,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 399.1,
+    "pressure_hpa": 866.9,
+    "air_temperature_c": 22.0,
+    "relative_humidity_percent": 75.3,
+    "wind_speed_m_s": 2.66,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 22.82903289794922,
+    "tg": 31.14385414123535,
+    "tnw": 20.571802139282227,
+    "windSpeed2m": 1.9279139041900635
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 3,
+    "hour": 5,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 386.9,
+    "pressure_hpa": 863.8,
+    "air_temperature_c": 8.9,
+    "relative_humidity_percent": 76.8,
+    "wind_speed_m_s": 0.3,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 17.750125885009766,
+    "tg": 27.803552627563477,
+    "tnw": 16.14202308654785,
+    "windSpeed2m": 0.17079760134220123
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 10,
+    "hour": 4,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 855.2,
+    "pressure_hpa": 875.5,
+    "air_temperature_c": 10.6,
+    "relative_humidity_percent": 17.5,
+    "wind_speed_m_s": 4.02,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 11.632955551147461,
+    "tg": 27.27105140686035,
+    "tnw": 7.312493801116943,
+    "windSpeed2m": 3.1577703952789307
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 10,
+    "day": 21,
+    "hour": 2,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 813.2,
+    "pressure_hpa": 1008.0,
+    "air_temperature_c": 25.7,
+    "relative_humidity_percent": 75.8,
+    "wind_speed_m_s": 8.59,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 27.18097686767578,
+    "tg": 38.13579559326172,
+    "tnw": 24.262598037719727,
+    "windSpeed2m": 5.744479179382324
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 8,
+    "hour": 17,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 720.1,
+    "pressure_hpa": 926.4,
+    "air_temperature_c": 39.9,
+    "relative_humidity_percent": 12.5,
+    "wind_speed_m_s": 5.42,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 27.958637237548828,
+    "tg": 49.596580505371094,
+    "tnw": 20.070459365844727,
+    "windSpeed2m": 3.9283058643341064
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 5,
+    "day": 2,
+    "hour": 7,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 494.6,
+    "pressure_hpa": 999.5,
+    "air_temperature_c": 5.2,
+    "relative_humidity_percent": 24.1,
+    "wind_speed_m_s": 3.06,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 5.701375961303711,
+    "tg": 14.786218643188477,
+    "tnw": 3.1773314476013184,
+    "windSpeed2m": 2.4036760330200195
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 12,
+    "day": 31,
+    "hour": 4,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 622.5,
+    "pressure_hpa": 874.9,
+    "air_temperature_c": 29.2,
+    "relative_humidity_percent": 30.0,
+    "wind_speed_m_s": 7.96,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 23.398714065551758,
+    "tg": 38.33904266357422,
+    "tnw": 18.301294326782227,
+    "windSpeed2m": 6.252699375152588
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 4,
+    "hour": 2,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 670.7,
+    "pressure_hpa": 1004.6,
+    "air_temperature_c": 22.1,
+    "relative_humidity_percent": 70.5,
+    "wind_speed_m_s": 1.18,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 27.716690063476562,
+    "tg": 43.788536071777344,
+    "tnw": 23.9271183013916,
+    "windSpeed2m": 0.7280998826026917
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 8,
+    "day": 27,
+    "hour": 20,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 553.6,
+    "pressure_hpa": 865.6,
+    "air_temperature_c": 8.4,
+    "relative_humidity_percent": 62.4,
+    "wind_speed_m_s": 5.53,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 9.27552604675293,
+    "tg": 17.87066078186035,
+    "tnw": 6.944848537445068,
+    "windSpeed2m": 4.343898296356201
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 30,
+    "hour": 13,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 530.2,
+    "pressure_hpa": 1008.5,
+    "air_temperature_c": 40.5,
+    "relative_humidity_percent": 90.5,
+    "wind_speed_m_s": 6.68,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 41.50442123413086,
+    "tg": 49.33477020263672,
+    "tnw": 39.410667419433594,
+    "windSpeed2m": 5.24724006652832
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 1,
+    "day": 24,
+    "hour": 1,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 314.1,
+    "pressure_hpa": 1009.4,
+    "air_temperature_c": 36.5,
+    "relative_humidity_percent": 14.9,
+    "wind_speed_m_s": 0.3,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 30.56879425048828,
+    "tg": 48.170860290527344,
+    "tnw": 24.69231605529785,
+    "windSpeed2m": 0.17079760134220123
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 2,
+    "day": 1,
+    "hour": 16,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 470.7,
+    "pressure_hpa": 1006.7,
+    "air_temperature_c": 28.9,
+    "relative_humidity_percent": 43.3,
+    "wind_speed_m_s": 0.67,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 28.31625747680664,
+    "tg": 43.631614685058594,
+    "tnw": 23.8570499420166,
+    "windSpeed2m": 0.5986140370368958
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 12,
+    "day": 3,
+    "hour": 21,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 433.0,
+    "pressure_hpa": 1009.9,
+    "air_temperature_c": 35.7,
+    "relative_humidity_percent": 72.2,
+    "wind_speed_m_s": 1.91,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 36.016510009765625,
+    "tg": 48.886436462402344,
+    "tnw": 32.384605407714844,
+    "windSpeed2m": 1.7064967155456543
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 5,
+    "day": 5,
+    "hour": 10,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 404.7,
+    "pressure_hpa": 876.2,
+    "air_temperature_c": 36.4,
+    "relative_humidity_percent": 65.4,
+    "wind_speed_m_s": 1.82,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 35.85455322265625,
+    "tg": 48.68730926513672,
+    "tnw": 32.110130310058594,
+    "windSpeed2m": 1.0361721515655518
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 2,
+    "day": 5,
+    "hour": 13,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 77.8,
+    "pressure_hpa": 1019.2,
+    "air_temperature_c": 17.0,
+    "relative_humidity_percent": 31.1,
+    "wind_speed_m_s": 5.05,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 11.442716598510742,
+    "tg": 17.127832412719727,
+    "tnw": 9.024499893188477,
+    "windSpeed2m": 3.966850996017456
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 5,
+    "hour": 23,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 637.1,
+    "pressure_hpa": 1010.1,
+    "air_temperature_c": 36.1,
+    "relative_humidity_percent": 67.9,
+    "wind_speed_m_s": 8.47,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 34.99163055419922,
+    "tg": 46.00310516357422,
+    "tnw": 31.687158584594727,
+    "windSpeed2m": 5.6642303466796875
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 17,
+    "hour": 16,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 213.5,
+    "pressure_hpa": 1011.7,
+    "air_temperature_c": 23.6,
+    "relative_humidity_percent": 96.0,
+    "wind_speed_m_s": 4.84,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 24.442045211791992,
+    "tg": 27.33672523498535,
+    "tnw": 23.73528480529785,
+    "windSpeed2m": 3.5079336166381836
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 2,
+    "day": 22,
+    "hour": 18,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 487.4,
+    "pressure_hpa": 926.4,
+    "air_temperature_c": 14.3,
+    "relative_humidity_percent": 64.3,
+    "wind_speed_m_s": 1.77,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 16.118972778320312,
+    "tg": 25.6544132232666,
+    "tnw": 13.654413223266602,
+    "windSpeed2m": 1.5814131498336792
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 9,
+    "day": 15,
+    "hour": 6,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 304.2,
+    "pressure_hpa": 873.3,
+    "air_temperature_c": 19.6,
+    "relative_humidity_percent": 20.0,
+    "wind_speed_m_s": 0.0,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 20.273319244384766,
+    "tg": 32.49150848388672,
+    "tnw": 16.87859535217285,
+    "windSpeed2m": 0.12999999523162842
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 12,
+    "day": 22,
+    "hour": 12,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 595.2,
+    "pressure_hpa": 912.8,
+    "air_temperature_c": 14.4,
+    "relative_humidity_percent": 60.6,
+    "wind_speed_m_s": 3.47,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 15.674455642700195,
+    "tg": 27.082422256469727,
+    "tnw": 12.597101211547852,
+    "windSpeed2m": 2.5149853229522705
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 9,
+    "day": 20,
+    "hour": 7,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 911.9,
+    "pressure_hpa": 1010.3,
+    "air_temperature_c": 7.7,
+    "relative_humidity_percent": 70.1,
+    "wind_speed_m_s": 0.78,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 21.958099365234375,
+    "tg": 41.783103942871094,
+    "tnw": 18.3306827545166,
+    "windSpeed2m": 0.4812863767147064
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 2,
+    "day": 25,
+    "hour": 16,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 993.0,
+    "pressure_hpa": 1014.2,
+    "air_temperature_c": 8.5,
+    "relative_humidity_percent": 92.8,
+    "wind_speed_m_s": 3.67,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 12.718564987182617,
+    "tg": 22.34343910217285,
+    "tnw": 10.571252822875977,
+    "windSpeed2m": 3.278975486755371
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 5,
+    "day": 16,
+    "hour": 21,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 359.0,
+    "pressure_hpa": 927.2,
+    "air_temperature_c": 18.1,
+    "relative_humidity_percent": 27.6,
+    "wind_speed_m_s": 5.01,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 13.662708282470703,
+    "tg": 24.620203018188477,
+    "tnw": 9.898096084594727,
+    "windSpeed2m": 3.9354305267333984
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 6,
+    "day": 19,
+    "hour": 20,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 801.7,
+    "pressure_hpa": 1007.1,
+    "air_temperature_c": 25.6,
+    "relative_humidity_percent": 51.6,
+    "wind_speed_m_s": 5.65,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 22.689258575439453,
+    "tg": 32.51604461669922,
+    "tnw": 19.465784072875977,
+    "windSpeed2m": 3.7783827781677246
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 10,
+    "hour": 17,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 762.0,
+    "pressure_hpa": 995.8,
+    "air_temperature_c": 35.1,
+    "relative_humidity_percent": 93.4,
+    "wind_speed_m_s": 1.08,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 38.04957580566406,
+    "tg": 48.84160614013672,
+    "tnw": 35.38750457763672,
+    "windSpeed2m": 0.9649301171302795
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 4,
+    "day": 22,
+    "hour": 1,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 213.4,
+    "pressure_hpa": 923.4,
+    "air_temperature_c": 18.3,
+    "relative_humidity_percent": 29.0,
+    "wind_speed_m_s": 6.14,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 12.972207069396973,
+    "tg": 21.0126895904541,
+    "tnw": 9.913812637329102,
+    "windSpeed2m": 4.106065273284912
+   }
+  },
+  {
+   "place": "Resistencia",
+   "input": {
+    "year": 2026,
+    "month": 8,
+    "day": 31,
+    "hour": 17,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -27.45,
+    "longitude_deg_east": -58.95,
+    "solar_w_m2": 908.6,
+    "pressure_hpa": 1011.8,
+    "air_temperature_c": 23.9,
+    "relative_humidity_percent": 42.0,
+    "wind_speed_m_s": 3.6,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 22.316770553588867,
+    "tg": 37.33861541748047,
+    "tnw": 17.79863929748535,
+    "windSpeed2m": 2.8278539180755615
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 10,
+    "day": 4,
+    "hour": 11,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 412.1,
+    "pressure_hpa": 1013.5,
+    "air_temperature_c": 6.7,
+    "relative_humidity_percent": 42.7,
+    "wind_speed_m_s": 4.15,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 6.896193981170654,
+    "tg": 15.799371719360352,
+    "tnw": 4.380456447601318,
+    "windSpeed2m": 3.007835626602173
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 6,
+    "day": 19,
+    "hour": 18,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 393.3,
+    "pressure_hpa": 916.4,
+    "air_temperature_c": 27.3,
+    "relative_humidity_percent": 25.9,
+    "wind_speed_m_s": 5.8,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 20.39303207397461,
+    "tg": 33.21623992919922,
+    "tnw": 15.742547988891602,
+    "windSpeed2m": 4.555987358093262
+   }
+  },
+  {
+   "place": "Mendoza",
+   "input": {
+    "year": 2026,
+    "month": 7,
+    "day": 3,
+    "hour": 20,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -32.9,
+    "longitude_deg_east": -68.85,
+    "solar_w_m2": 391.8,
+    "pressure_hpa": 927.0,
+    "air_temperature_c": 38.2,
+    "relative_humidity_percent": 50.8,
+    "wind_speed_m_s": 7.85,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 33.37191390991211,
+    "tg": 45.334068298339844,
+    "tnw": 29.264429092407227,
+    "windSpeed2m": 6.166292667388916
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 12,
+    "day": 11,
+    "hour": 5,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 1022.7,
+    "pressure_hpa": 997.1,
+    "air_temperature_c": 33.2,
+    "relative_humidity_percent": 24.2,
+    "wind_speed_m_s": 4.73,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 28.93174934387207,
+    "tg": 51.215782165527344,
+    "tnw": 21.95513343811035,
+    "windSpeed2m": 3.7154860496520996
+   }
+  },
+  {
+   "place": "Salta",
+   "input": {
+    "year": 2026,
+    "month": 3,
+    "day": 13,
+    "hour": 13,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -24.8,
+    "longitude_deg_east": -65.4,
+    "solar_w_m2": 774.3,
+    "pressure_hpa": 875.9,
+    "air_temperature_c": 32.1,
+    "relative_humidity_percent": 32.8,
+    "wind_speed_m_s": 0.54,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 31.067340850830078,
+    "tg": 54.30693817138672,
+    "tnw": 24.279932022094727,
+    "windSpeed2m": 0.48246505856513977
+   }
+  },
+  {
+   "place": "Buenos Aires",
+   "input": {
+    "year": 2026,
+    "month": 12,
+    "day": 7,
+    "hour": 17,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -34.6,
+    "longitude_deg_east": -58.4,
+    "solar_w_m2": 633.6,
+    "pressure_hpa": 1007.3,
+    "air_temperature_c": 14.1,
+    "relative_humidity_percent": 73.6,
+    "wind_speed_m_s": 0.0,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 26.34992027282715,
+    "tg": 42.78575897216797,
+    "tnw": 23.403955459594727,
+    "windSpeed2m": 0.12999999523162842
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 6,
+    "day": 22,
+    "hour": 6,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 0,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 79.2,
+    "pressure_hpa": 1000.4,
+    "air_temperature_c": 14.7,
+    "relative_humidity_percent": 95.2,
+    "wind_speed_m_s": 6.74,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 14.634649276733398,
+    "tg": 15.376611709594727,
+    "tnw": 14.413324356079102,
+    "windSpeed2m": 5.294371128082275
+   }
+  },
+  {
+   "place": "Ushuaia",
+   "input": {
+    "year": 2026,
+    "month": 9,
+    "day": 9,
+    "hour": 19,
+    "minute": 0,
+    "gmt_offset_hours": 0,
+    "averaging_minutes": 0,
+    "urban": 1,
+    "latitude_deg_north": -54.8,
+    "longitude_deg_east": -68.3,
+    "solar_w_m2": 785.6,
+    "pressure_hpa": 1005.1,
+    "air_temperature_c": 18.9,
+    "relative_humidity_percent": 25.9,
+    "wind_speed_m_s": 5.22,
+    "wind_height_m": 10.0,
+    "vertical_temperature_difference_c": -1.0
+   },
+   "expected": {
+    "wbgt": 15.207918167114258,
+    "tg": 27.703699111938477,
+    "tnw": 11.110254287719727,
+    "windSpeed2m": 3.4908242225646973
+   }
+  }
+ ]
+}
