@@ -28,8 +28,9 @@ Objetivo: una versión publicada que se pueda mostrar a técnicos de Seguridad e
 
 1. ✅ **Revisar los datos de la norma** contra el PDF oficial: coinciden todos, confirmados por el dueño el 2026-11-27 (`OFFICIAL_DATA_CONFIRMED = true`).
 2. ✅ **Validar contra el código C original de Liljegren:** 240 casos, diferencia máxima de 0,003 °C en el TGBH (ver decisiones.md).
-3. ⏳ **Git y GitHub:** `git init` dentro de `syh`, primer commit y repo público.
-4. 🔜 **Deploy en Vercel** y probar la PWA en un celular real: instalar, abrir sin conexión, ver el aviso de "sin conexión".
+3. ✅ **Git y GitHub:** repo público en [github.com/ffran44/resolana](https://github.com/ffran44/resolana).
+4. ✅ **Deploy en Vercel** (plan Hobby): [resolana.vercel.app](https://resolana.vercel.app). Cada push a `main` se publica solo.
+   - 🔜 Falta probar la PWA en un celular real: instalar, abrir sin conexión, ver el aviso de "sin conexión".
 5. ✅ **Página de política de privacidad** (`/privacidad`), con un botón para borrar los datos guardados en el dispositivo.
 6. ✅ **Atribución de Open-Meteo** (con su licencia CC BY 4.0) y de Georef, con enlaces.
 7. ✅ **Revisión de accesibilidad:**

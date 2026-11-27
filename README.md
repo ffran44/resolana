@@ -7,7 +7,7 @@ Pensada para trabajadores, capataces y profesionales de Seguridad e Higiene. Se 
 > ⚠️ **Aviso importante**
 > Estimación basada en pronóstico. No reemplaza la medición con instrumento ni la evaluación de un profesional de Seguridad e Higiene. La herramienta asiste, no certifica el cumplimiento legal.
 
-> 🚧 **Estado:** en desarrollo, todavía no hay versión usable.
+**Probala en [resolana.vercel.app](https://resolana.vercel.app)** (versión inicial, en validación con profesionales de Seguridad e Higiene).
 
 ## Qué hace
 
