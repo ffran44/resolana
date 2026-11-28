@@ -141,7 +141,7 @@ src/
   data/
     limits.ts          # tabla de valores límite Res. 30/2023 (fuente citada)
     clothing.ts        # tabla VAR por tipo de ropa Res. 30/2023 (fuente citada)
-    metabolicTasks.ts  # Tabla 4: tasa metabólica por tarea (pendiente de revisión del dueño)
+    metabolicTasks.ts  # Tabla 4: tasa metabólica por tarea (confirmada 2026-11-28)
 public/
   manifest.webmanifest
 ```

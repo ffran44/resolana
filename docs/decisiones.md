@@ -264,7 +264,12 @@ Los ajustes viejos (`inSun`) se traducen solos (`normalizeSettings`): `inSun: fa
 - **Por tareas**: se arma una hora típica con tareas de la Tabla 4 y los minutos de cada una. La app calcula la TM ponderada con la fórmula del Anexo §4.2.2 (pág. 21): TMpond = (TM1·t1 + … + TMn·tn) / (t1 + … + tn).
 
 **Datos:** `src/data/metabolicTasks.ts`, las 40 filas de la Tabla 4 (§4.2.1.2 "Método b", págs. 19 y 20). El texto extraído del PDF sale desordenado en la pág. 20 (los números no quedan al lado de su tarea), así que **los valores se leyeron sobre la imagen de las páginas**.
-**⏳ Pendiente de revisión del dueño:** `METABOLIC_TASKS_CONFIRMED = false`. Mientras tanto, en el modo por tareas la app muestra "Tabla en revisión". `OFFICIAL_DATA_CONFIRMED` no se tocó: no cambió ningún valor ya confirmado.
+**✅ Confirmado por el dueño el 2026-11-28** (`METABOLIC_TASKS_CONFIRMED = true`), sobre esta revisión:
+1. Imagen del PDF: pág. 20 completa y pág. 19 desde "Con carga 10 kg"; cada valor coincide con su fila.
+2. Texto extraído: en la pág. 20 los números salen separados de las tareas, pero en el mismo orden que los cargados; las primeras 9 filas de la pág. 19 se compararon contra el texto (que en esa página sale ordenado).
+3. Consistencia: 39 de los 40 valores son múltiplos exactos de 1,8 (parecen venir de W/m² × 1,8 m²). La excepción es "Trabajo con una herramienta manual, medio (pulido)": 213 W (118,3 × 1,8). Se ve claro en la imagen y así figura en la norma, así que se deja como está, aunque podría ser un error de la propia norma.
+
+`OFFICIAL_DATA_CONFIRMED` no se tocó: no cambió ningún valor ya confirmado.
 
 **Decisiones a revisar (salud, CLAUDE.md §13):**
 1. **Las filas de descanso no se ofrecen** (recostado 81 W, descanso sentado 99 W, descanso de pie 126 W). El descanso ya lo maneja el régimen trabajo–descanso (§9.1, con 100 W en la zona de descanso). Si se mezclaran, el descanso se contaría dos veces y bajaría la TM.

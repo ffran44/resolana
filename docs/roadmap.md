@@ -62,7 +62,7 @@ Hecho el 2026-11-28 (precisión, ver decisiones.md):
 - ✅ Opción "bajo techo" con aviso de que es un mínimo.
 - ✅ Entorno ciudad o campo abierto (por defecto ciudad, lo conservador).
 - ✅ Aviso de menor precisión para los días 2 y 3, y supuestos del modelo en el detalle técnico.
-- ✅ **Tasa metabólica por tareas** (Tabla 4) con la TM ponderada en la hora (§4.2.2). ⏳ Falta que el dueño revise la tabla (`METABOLIC_TASKS_CONFIRMED`).
+- ✅ **Tasa metabólica por tareas** (Tabla 4) con la TM ponderada en la hora (§4.2.2). Tabla confirmada por el dueño el 2026-11-28.
 
 Pendiente:
 

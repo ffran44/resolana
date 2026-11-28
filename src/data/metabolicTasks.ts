@@ -8,10 +8,11 @@
 // filas que en la tabla cuelgan de un encabezado ("1. Sin carga", "a 2km/h") se
 // juntan en una sola línea, y el encabezado va en `group`.
 //
-// ⚠️ PENDIENTE de revisión del dueño contra el PDF. Cuando se confirme, pasar
-// a true y anotarlo en docs/decisiones.md. Mientras esté en false, la app
-// avisa en el modo por tareas que la tabla no está revisada.
-export const METABOLIC_TASKS_CONFIRMED = false;
+// ✅ Confirmado por el dueño el 2026-11-28, después de una revisión triple
+// (imagen de las páginas, orden del texto extraído y chequeo de múltiplos de
+// 1,8; ver docs/decisiones.md). Si se cambia algún valor, volver a ponerlo en
+// false hasta que se revise de nuevo.
+export const METABOLIC_TASKS_CONFIRMED = true;
 
 export interface MetabolicTask {
   id: string;
