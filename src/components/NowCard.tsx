@@ -1,5 +1,5 @@
 import type { HourResult, Settings } from "@/lib/forecast/evaluate";
-import { TIME_ZONE, localHour } from "@/lib/forecast/evaluate";
+import { TIME_ZONE, localHour, workMetabolicRate } from "@/lib/forecast/evaluate";
 import { Chevron } from "./Chevron";
 import { HourDial } from "./HourDial";
 import { TONE, describeHour, num1 } from "./status";
@@ -23,6 +23,7 @@ export function NowCard({ hour, settings }: { hour: HourResult; settings: Settin
   const t = TONE[v.tone];
   const hh = String(localHour(hour.time)).padStart(2, "0");
   const peak = hour.status === "ok" ? `${String(localHour(hour.peakTime)).padStart(2, "0")}:00` : "";
+  const rate = workMetabolicRate(settings);
   const rest = hour.status === "ok" && hour.workMinutes !== null && hour.workMinutes < 60 ? 60 - hour.workMinutes : null;
 
   return (
@@ -70,6 +71,11 @@ export function NowCard({ hour, settings }: { hour: HourResult; settings: Settin
             <Reading label="Límite que corresponde" value={num1.format(hour.limit)} />
             <Reading label="Límite de acción (VLA)" value={num1.format(hour.actionLimit)} />
             {hour.restWbgt !== null && <Reading label="TGBH en el descanso" value={num1.format(hour.restWbgt)} />}
+            <Reading
+              label={rate.source === "tasks" ? "Tasa metabólica (tareas ponderadas)" : "Tasa metabólica (tipo de esfuerzo)"}
+              value={wind.format(Math.round(rate.w))}
+              unit="W"
+            />
             <Reading label="TGBH sin corrección por ropa" value={num1.format(hour.wbgt)} />
             <Reading label="Temperatura de globo (Tg)" value={num1.format(hour.detail.tg)} />
             <Reading label="Bulbo húmedo natural (Tnw)" value={num1.format(hour.detail.tnw)} />
@@ -86,6 +92,12 @@ export function NowCard({ hour, settings }: { hour: HourResult; settings: Settin
               <li>
                 Se usa el peor momento de la hora: los valores son los de las {peak}.
               </li>
+              {rate.aboveTableRange && (
+                <li>
+                  La tasa metabólica pasa los 606 W de las tablas: el límite sale de extender la ecuación de la norma
+                  (más exigente).
+                </li>
+              )}
               {settings.workplace !== "sun" && (
                 <li>A la sombra se cuenta la radiación del cielo y el reflejo del suelo, sin el sol directo.</li>
               )}

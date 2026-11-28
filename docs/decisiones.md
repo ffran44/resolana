@@ -253,6 +253,27 @@ Los ajustes viejos (`inSun`) se traducen solos (`normalizeSettings`): `inSun: fa
 
 ### Lo que queda sin hacer, y por qué
 
-- **Tasa metabólica por tarea (Tabla 4):** hay que transcribir valores de la norma, y eso necesita confirmación del dueño (CLAUDE.md §2 y §13).
+- **Tasa metabólica por tarea (Tabla 4):** hecha después, ver la entrada siguiente.
 - **Error real del pronóstico en Argentina:** hace falta comparar contra estaciones del SMN o contra un medidor de TGBH (fase 2).
 - **Altura en zonas de montaña:** con las coordenadas redondeadas (~5 km), Open-Meteo puede usar otra altura del terreno. Mandar la altura exacta revelaría más de la ubicación (CLAUDE.md §8), así que no se cambió. No se midió.
+
+## 2026-11-28 — Tasa metabólica por tareas (Tabla 4 y §4.2.2)
+
+**Qué se hizo:** en el paso "¿Qué tan pesado es el trabajo?" se puede elegir entre:
+- **Por tipo de esfuerzo** (como antes, Tabla 5, valor medio). Sigue siendo el modo por defecto;
+- **Por tareas**: se arma una hora típica con tareas de la Tabla 4 y los minutos de cada una. La app calcula la TM ponderada con la fórmula del Anexo §4.2.2 (pág. 21): TMpond = (TM1·t1 + … + TMn·tn) / (t1 + … + tn).
+
+**Datos:** `src/data/metabolicTasks.ts`, las 40 filas de la Tabla 4 (§4.2.1.2 "Método b", págs. 19 y 20). El texto extraído del PDF sale desordenado en la pág. 20 (los números no quedan al lado de su tarea), así que **los valores se leyeron sobre la imagen de las páginas**.
+**⏳ Pendiente de revisión del dueño:** `METABOLIC_TASKS_CONFIRMED = false`. Mientras tanto, en el modo por tareas la app muestra "Tabla en revisión". `OFFICIAL_DATA_CONFIRMED` no se tocó: no cambió ningún valor ya confirmado.
+
+**Decisiones a revisar (salud, CLAUDE.md §13):**
+1. **Las filas de descanso no se ofrecen** (recostado 81 W, descanso sentado 99 W, descanso de pie 126 W). El descanso ya lo maneja el régimen trabajo–descanso (§9.1, con 100 W en la zona de descanso). Si se mezclaran, el descanso se contaría dos veces y bajaría la TM.
+2. **Si los minutos no suman 60**, se promedia igual con el total (es lo que hace la fórmula), y la app avisa que deberían sumar 60.
+3. **TM por encima de 606 W** (el máximo de las Tablas 8 y 9; pasa con, por ejemplo, subir cuesta arriba con 20 kg a 25°, 738 W): se usa igual la ecuación del VLP / VLA. Extendida, da un límite más bajo, o sea más exigente. Se avisa en la pantalla y en el detalle técnico.
+4. **TM por debajo de 100 W:** no puede pasar con las tareas que se ofrecen (la menor es 126 W), pero el código nunca usa menos de 100 W, porque debajo la ecuación da límites más altos.
+5. **Sin tareas cargadas**, el modo por tareas usa la categoría del otro modo (por defecto, muy pesada).
+6. La categoría de la Tabla 5 que se muestra al lado de la TM es informativa (§4.2.3). Si la TM cae entre dos rangos, se muestra la más pesada.
+
+**No se hizo:** el "Método a" (Tablas 2 y 3: parte del cuerpo + postura). Es más difícil de explicar a un trabajador y el texto de la Tabla 2 sale muy desordenado; se puede agregar si lo piden los técnicos en la fase 2.
+
+**Ajustes guardados:** los de antes quedan en el modo por categoría (`normalizeSettings`). Las tareas guardadas se limpian: se descartan ids que no existen, filas de descanso, repetidas y minutos fuera de 1–60.

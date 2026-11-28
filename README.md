@@ -13,7 +13,7 @@ Pensada para trabajadores, capataces y profesionales de Seguridad e Higiene. Se 
 
 - Un asistente paso a paso pregunta:
   - dónde se trabaja;
-  - qué tan pesada es la tarea;
+  - qué tan pesada es la tarea (por tipo de esfuerzo, o armando la hora con las tareas de la Tabla 4 de la norma);
   - si el trabajador está aclimatado;
   - si trabaja al sol, a la sombra o bajo techo, y dónde descansa;
   - si la zona es ciudad o campo abierto (cambia el viento);
@@ -53,7 +53,7 @@ Dónde está cada cosa:
 - `src/lib/wbgt/`: estimación del TGBH (modelo de Liljegren et al., 2008), validada contra el código C original.
 - `src/lib/limits/`: TGBHef y comparación contra los valores límite.
 - `src/lib/weather/`: proveedores de pronóstico (Open-Meteo).
-- `src/data/`: valores de la Res. SRT 30/2023, con la página del anexo citada.
+- `src/data/`: valores de la Res. SRT 30/2023 (límites, ropa y tasa metabólica por tarea), con la página del anexo citada.
 - `docs/decisiones.md`: registro de decisiones.
 
 ## Contribuir

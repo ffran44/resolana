@@ -62,10 +62,11 @@ Hecho el 2026-11-28 (precisión, ver decisiones.md):
 - ✅ Opción "bajo techo" con aviso de que es un mínimo.
 - ✅ Entorno ciudad o campo abierto (por defecto ciudad, lo conservador).
 - ✅ Aviso de menor precisión para los días 2 y 3, y supuestos del modelo en el detalle técnico.
+- ✅ **Tasa metabólica por tareas** (Tabla 4) con la TM ponderada en la hora (§4.2.2). ⏳ Falta que el dueño revise la tabla (`METABOLIC_TASKS_CONFIRMED`).
 
 Pendiente:
 
-- 💡 **Modo avanzado de tasa metabólica:** elegir la tarea concreta (Tabla 4 de la norma) o combinar tareas, con la TM ponderada en la hora (§4.2.2).
+- 💡 **Tasa metabólica por el Método a** (Tablas 2 y 3: parte del cuerpo y postura), si lo piden los técnicos.
 - 💡 **Ropa o tareas que cambian dentro de la hora:** VAR y TGBH ponderados (§4.1.5 y §4.1.6).
 - 💡 **Evaluar el SMN** como proveedor de datos, o como segunda fuente para comparar.
 - 💡 **Mostrar la incertidumbre** de la estimación (por ejemplo, un rango en lugar de un número exacto).

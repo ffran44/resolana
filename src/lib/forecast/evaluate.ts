@@ -1,7 +1,8 @@
 // Junta pronóstico + cálculo del TGBH + valores límite, hora por hora.
 // Es la lógica que usa la pantalla principal, sin nada de UI.
 
-import { METABOLIC_CATEGORIES, type MetabolicCategoryId } from "@/data/limits";
+import { METABOLIC_CATEGORIES, TM_TABLE_RANGE_W, type MetabolicCategoryId } from "@/data/limits";
+import { WORK_TASKS } from "@/data/metabolicTasks";
 import { CLOTHING, type ClothingId } from "@/data/clothing";
 import {
   actionLimit,
@@ -31,8 +32,24 @@ export type WorkCategoryId = Exclude<MetabolicCategoryId, "rest">;
  */
 export type Workplace = "sun" | "shade" | "indoors";
 
+/** Una tarea de la Tabla 4 y cuántos minutos de la hora ocupa. */
+export interface TaskShare {
+  id: string;
+  minutes: number;
+}
+
+/**
+ * Cómo se obtiene la tasa metabólica (TM):
+ * - "category": el valor medio de la categoría (Tabla 5).
+ * - "tasks": las tareas de la Tabla 4, ponderadas por su tiempo (Anexo §4.2.2).
+ */
+export type MetabolicMode = "category" | "tasks";
+
 export interface Settings {
   category: WorkCategoryId;
+  metabolicMode: MetabolicMode;
+  /** Solo cuenta en el modo "tasks". Se guarda aunque se vuelva a "category". */
+  tasks: TaskShare[];
   acclimatized: boolean;
   workplace: Workplace;
   /**
@@ -52,6 +69,8 @@ export interface Settings {
 /** Valores por defecto: los conservadores (CLAUDE.md §8). */
 export const DEFAULT_SETTINGS: Settings = {
   category: "veryHeavy",
+  metabolicMode: "category",
+  tasks: [],
   acclimatized: false,
   workplace: "sun",
   restInShade: false,
@@ -61,6 +80,24 @@ export const DEFAULT_SETTINGS: Settings = {
 
 const WORK_CATEGORY_IDS: readonly WorkCategoryId[] = ["light", "moderate", "heavy", "veryHeavy"];
 const WORKPLACES: readonly Workplace[] = ["sun", "shade", "indoors"];
+const METABOLIC_MODES: readonly MetabolicMode[] = ["category", "tasks"];
+const TASK_IDS = new Set(WORK_TASKS.map((t) => t.id));
+
+/** Se queda con las tareas válidas (que existan y con minutos entre 1 y 60), sin repetir. */
+function normalizeTasks(raw: unknown): TaskShare[] {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  const out: TaskShare[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue;
+    const { id, minutes } = item as Record<string, unknown>;
+    if (typeof id !== "string" || !TASK_IDS.has(id) || seen.has(id)) continue;
+    if (typeof minutes !== "number" || !Number.isInteger(minutes) || minutes < 1 || minutes > 60) continue;
+    seen.add(id);
+    out.push({ id, minutes });
+  }
+  return out;
+}
 
 /**
  * Lee ajustes guardados (por ejemplo, de una versión anterior de la app) y
@@ -79,6 +116,8 @@ export function normalizeSettings(raw: unknown): Settings {
 
   return {
     category: pick(s.category, WORK_CATEGORY_IDS, DEFAULT_SETTINGS.category),
+    metabolicMode: pick(s.metabolicMode, METABOLIC_MODES, DEFAULT_SETTINGS.metabolicMode),
+    tasks: normalizeTasks(s.tasks),
     acclimatized: bool(s.acclimatized, DEFAULT_SETTINGS.acclimatized),
     workplace: pick(s.workplace ?? legacyWorkplace, WORKPLACES, DEFAULT_SETTINGS.workplace),
     restInShade: bool(s.restInShade, DEFAULT_SETTINGS.restInShade),
@@ -95,6 +134,57 @@ export function metabolicRateFor(category: MetabolicCategoryId): number {
   const c = METABOLIC_CATEGORIES.find((x) => x.id === category);
   if (!c) throw new RangeError(`Categoría desconocida: ${category}`);
   return c.meanW;
+}
+
+/**
+ * TM ponderada en el tiempo (Anexo §4.2.2, pág. 21):
+ *   TMpond = (TM1·t1 + TM2·t2 + … + TMn·tn) / (t1 + t2 + … + tn)
+ * Devuelve null si no hay tareas válidas.
+ */
+export function weightedMetabolicRate(tasks: readonly TaskShare[]): number | null {
+  let sumWt = 0;
+  let sumT = 0;
+  for (const share of tasks) {
+    const task = WORK_TASKS.find((t) => t.id === share.id);
+    if (!task || !(share.minutes > 0)) continue;
+    sumWt += task.w * share.minutes;
+    sumT += share.minutes;
+  }
+  return sumT > 0 ? sumWt / sumT : null;
+}
+
+export interface MetabolicRate {
+  /** TM que se usa para los límites, en W. */
+  w: number;
+  /** De dónde sale: la categoría elegida o las tareas ponderadas. */
+  source: MetabolicMode;
+  /**
+   * true si la TM pasa el máximo de las Tablas 8 y 9 (606 W). Se usa igual la
+   * ecuación de la norma: da un límite más bajo, o sea más exigente.
+   */
+  aboveTableRange: boolean;
+}
+
+/**
+ * TM con la que se evalúa. En el modo por tareas, si no hay ninguna tarea
+ * válida, se usa la categoría elegida (que por defecto es la más pesada).
+ * Nunca baja de 100 W, el mínimo de las tablas: debajo de eso la ecuación da
+ * límites más altos, que no sería conservador.
+ */
+export function workMetabolicRate(settings: Settings): MetabolicRate {
+  const weighted = settings.metabolicMode === "tasks" ? weightedMetabolicRate(settings.tasks) : null;
+  const raw = weighted ?? metabolicRateFor(settings.category);
+  const w = Math.max(TM_TABLE_RANGE_W.min, raw);
+  return { w, source: weighted === null ? "category" : "tasks", aboveTableRange: w > TM_TABLE_RANGE_W.max };
+}
+
+/**
+ * Categoría de la Tabla 5 que corresponde a una TM (es informativa, §4.2.3).
+ * Si cae entre dos rangos (p. ej. 235,5 W), se toma la más pesada.
+ */
+export function categoryForRate(w: number): MetabolicCategoryId {
+  const c = METABOLIC_CATEGORIES.find((x) => x.maxW === null || w <= x.maxW);
+  return (c ?? METABOLIC_CATEGORIES[METABOLIC_CATEGORIES.length - 1]).id;
 }
 
 /** TM de la zona de descanso: la norma toma 100 W (Anexo §9.1, "TM ≤ 100W"). */
@@ -170,7 +260,7 @@ export function evaluateInstant(hour: HourlyWeather, location: Location, setting
   }
   const wbgt = detail.wbgt;
 
-  const tm = metabolicRateFor(settings.category);
+  const tm = workMetabolicRate(settings).w;
   const a = assess({ wbgt, clothing: settings.clothing, metabolicRateW: tm, acclimatized: settings.acclimatized });
 
   let workMinutes: number | null = 60;

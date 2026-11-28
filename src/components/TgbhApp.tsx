@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CLOTHING } from "@/data/clothing";
 import { OFFICIAL_DATA_CONFIRMED } from "@/data/limits";
+import { METABOLIC_TASKS_CONFIRMED } from "@/data/metabolicTasks";
 import {
   DEFAULT_SETTINGS,
   TIME_ZONE,
@@ -10,6 +11,7 @@ import {
   localHour,
   normalizeSettings,
   type Settings,
+  workMetabolicRate,
 } from "@/lib/forecast/evaluate";
 import { fromDTO, type ForecastDTO } from "@/lib/weather/dto";
 import type { Forecast } from "@/lib/weather/types";
@@ -64,13 +66,22 @@ const WORKPLACE_TEXT: Record<Settings["workplace"], string> = {
   indoors: "Bajo techo",
 };
 
+function loadText(s: Settings): string {
+  const rate = workMetabolicRate(s);
+  if (rate.source === "tasks") {
+    const n = s.tasks.length;
+    return `${n} ${n === 1 ? "tarea" : "tareas"} · ${Math.round(rate.w)} W`;
+  }
+  return `Carga ${CATEGORY_LABELS[s.category].toLowerCase()}`;
+}
+
 /** Chips con el resumen de los datos; cada uno abre el asistente en su paso. */
 function SettingsSummary(props: { place: SelectedPlace; settings: Settings; onEdit: (step: StepId) => void }) {
   const { settings: s } = props;
   const clothing = CLOTHING.find((c) => c.id === s.clothing);
   const chips: { step: StepId; text: string }[] = [
     { step: "place", text: props.place.label },
-    { step: "load", text: `Carga ${CATEGORY_LABELS[s.category].toLowerCase()}` },
+    { step: "load", text: loadText(s) },
     { step: "acclimatization", text: s.acclimatized ? "Aclimatado" : "No aclimatado" },
     { step: "where", text: `${WORKPLACE_TEXT[s.workplace]}${s.workplace === "sun" && s.restInShade ? " · descansa a la sombra" : ""} · ${s.urban ? "ciudad" : "campo abierto"}` },
     { step: "clothing", text: clothing && clothing.var > 0 ? `Ropa +${String(clothing.var).replace(".", ",")} °C` : "Ropa común" },
@@ -218,6 +229,13 @@ export function TgbhApp() {
         <p className="rounded-control border border-dashed border-rule-strong px-4 py-3 text-sm">
           <strong>Versión de prueba:</strong> los valores de la Res. SRT 30/2023 cargados en la app todavía no fueron
           revisados. No usar para decidir.
+        </p>
+      )}
+
+      {!METABOLIC_TASKS_CONFIRMED && workMetabolicRate(settings).source === "tasks" && (
+        <p className="rounded-control border border-dashed border-rule-strong px-4 py-3 text-sm text-pretty">
+          <strong>Tabla en revisión:</strong> los valores de tasa metabólica por tarea (Tabla 4) todavía no fueron
+          revisados contra la norma. Para decidir, usá el modo por tipo de esfuerzo.
         </p>
       )}
 

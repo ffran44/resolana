@@ -9,7 +9,11 @@ import {
   localDayKey,
   localHour,
   metabolicRateFor,
+  weightedMetabolicRate,
+  workMetabolicRate,
+  categoryForRate,
 } from "./evaluate";
+import { METABOLIC_TASKS, WORK_TASKS } from "@/data/metabolicTasks";
 
 const LOC = { latitude: -34.6, longitude: -58.4 };
 
@@ -33,6 +37,91 @@ describe("metabolicRateFor", () => {
     expect(metabolicRateFor("moderate")).toBe(300);
     expect(metabolicRateFor("heavy")).toBe(415);
     expect(metabolicRateFor("veryHeavy")).toBe(520);
+  });
+});
+
+describe("Tabla 4 (tareas)", () => {
+  it("tiene las 40 filas de la norma y ningún id repetido", () => {
+    expect(METABOLIC_TASKS).toHaveLength(40);
+    expect(new Set(METABOLIC_TASKS.map((t) => t.id)).size).toBe(40);
+  });
+
+  it("algunos valores leídos de las págs. 19 y 20 del anexo", () => {
+    const w = (id: string) => METABOLIC_TASKS.find((t) => t.id === id)?.w;
+    expect(w("lying")).toBe(81);
+    expect(w("walk4")).toBe(297);
+    expect(w("upLoad25")).toBe(738);
+    expect(w("cartPull")).toBe(675);
+    expect(w("sledgehammer")).toBe(522);
+    expect(w("bricks")).toBe(306);
+    expect(w("trench")).toBe(522);
+    expect(w("toolHeavy")).toBe(414);
+  });
+
+  it("no ofrece las filas de descanso como tarea", () => {
+    expect(WORK_TASKS.some((t) => t.rest)).toBe(false);
+    expect(WORK_TASKS).toHaveLength(37);
+  });
+});
+
+describe("TM ponderada (Anexo §4.2.2)", () => {
+  it("pondera por los minutos de cada tarea", () => {
+    // 30 min cavando (522 W) + 30 min colocando ladrillos (306 W) = 414 W
+    expect(weightedMetabolicRate([{ id: "trench", minutes: 30 }, { id: "bricks", minutes: 30 }])).toBeCloseTo(414, 9);
+    // 45 min caminando a 4 km/h (297) + 15 min con mazo (522) = (297·45 + 522·15) / 60 = 353,25
+    expect(weightedMetabolicRate([{ id: "walk4", minutes: 45 }, { id: "sledgehammer", minutes: 15 }])).toBeCloseTo(353.25, 9);
+  });
+
+  it("si los minutos no suman 60 divide por el total, como la fórmula", () => {
+    expect(weightedMetabolicRate([{ id: "trench", minutes: 10 }, { id: "bricks", minutes: 10 }])).toBeCloseTo(414, 9);
+  });
+
+  it("sin tareas válidas devuelve null", () => {
+    expect(weightedMetabolicRate([])).toBeNull();
+    expect(weightedMetabolicRate([{ id: "inventada", minutes: 30 }])).toBeNull();
+    expect(weightedMetabolicRate([{ id: "lying", minutes: 30 }])).toBeNull();
+  });
+
+  it("workMetabolicRate usa las tareas solo en el modo por tareas", () => {
+    const tasks = [{ id: "screw", minutes: 60 }];
+    expect(workMetabolicRate({ ...DEFAULT_SETTINGS, tasks })).toMatchObject({ w: 520, source: "category" });
+    expect(workMetabolicRate({ ...DEFAULT_SETTINGS, metabolicMode: "tasks", tasks })).toMatchObject({ w: 180, source: "tasks" });
+  });
+
+  it("en el modo por tareas sin tareas usa la categoría (por defecto, muy pesada)", () => {
+    expect(workMetabolicRate({ ...DEFAULT_SETTINGS, metabolicMode: "tasks", tasks: [] })).toMatchObject({ w: 520, source: "category" });
+  });
+
+  it("marca cuando la TM pasa el rango de las tablas (606 W)", () => {
+    const s = { ...DEFAULT_SETTINGS, metabolicMode: "tasks" as const, tasks: [{ id: "upLoad25", minutes: 60 }] };
+    expect(workMetabolicRate(s)).toMatchObject({ w: 738, aboveTableRange: true });
+  });
+
+  it("más esfuerzo da menos minutos de trabajo con el mismo calor", () => {
+    const h = [hour("2026-01-15T16:00:00Z"), hour("2026-01-15T17:00:00Z")];
+    const minutes = (id: string) => {
+      const r = evaluateHour(h[0], h[1], LOC, { ...DEFAULT_SETTINGS, metabolicMode: "tasks", tasks: [{ id, minutes: 60 }] });
+      return r.status === "ok" ? (r.workMinutes ?? -1) : NaN;
+    };
+    expect(minutes("screw")).toBeGreaterThanOrEqual(minutes("bricks"));
+    expect(minutes("bricks")).toBeGreaterThanOrEqual(minutes("trench"));
+    expect(minutes("trench")).toBeGreaterThanOrEqual(minutes("upLoad25"));
+    expect(minutes("upLoad25")).toBeLessThan(minutes("screw"));
+  });
+});
+
+describe("categoryForRate (Tabla 5)", () => {
+  it("ubica la TM en su rango", () => {
+    expect(categoryForRate(115)).toBe("rest");
+    expect(categoryForRate(180)).toBe("light");
+    expect(categoryForRate(353.25)).toBe("moderate");
+    expect(categoryForRate(414)).toBe("heavy");
+    expect(categoryForRate(738)).toBe("veryHeavy");
+  });
+
+  it("entre dos rangos usa la más pesada", () => {
+    expect(categoryForRate(235.5)).toBe("moderate");
+    expect(categoryForRate(465.1)).toBe("veryHeavy");
   });
 });
 
@@ -202,6 +291,28 @@ describe("normalizeSettings", () => {
     expect(s.workplace).toBe("sun");
     expect(s.clothing).toBe("workClothes");
     expect(s.urban).toBe(true);
+  });
+
+  it("las versiones anteriores (sin tareas) quedan en el modo por categoría", () => {
+    expect(normalizeSettings({ category: "light" })).toMatchObject({ metabolicMode: "category", tasks: [] });
+  });
+
+  it("limpia las tareas guardadas: inválidas, de descanso, repetidas o con minutos raros", () => {
+    const s = normalizeSettings({
+      metabolicMode: "tasks",
+      tasks: [
+        { id: "trench", minutes: 30 },
+        { id: "trench", minutes: 10 },
+        { id: "lying", minutes: 10 },
+        { id: "inventada", minutes: 10 },
+        { id: "bricks", minutes: 0 },
+        { id: "screw", minutes: 2.5 },
+        { id: "walk4", minutes: 15 },
+        "basura",
+      ],
+    });
+    expect(s.metabolicMode).toBe("tasks");
+    expect(s.tasks).toEqual([{ id: "trench", minutes: 30 }, { id: "walk4", minutes: 15 }]);
   });
 });
 

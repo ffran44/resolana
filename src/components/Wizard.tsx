@@ -5,6 +5,7 @@ import { CLOTHING, type ClothingId } from "@/data/clothing";
 import { METABOLIC_CATEGORIES } from "@/data/limits";
 import type { Settings, WorkCategoryId } from "@/lib/forecast/evaluate";
 import { LocationPicker, type SelectedPlace } from "./LocationPicker";
+import { TaskMix } from "./TaskMix";
 
 // Asistente paso a paso: una pregunta por pantalla. Cada respuesta se guarda
 // en el momento (no hay que "confirmar" al final).
@@ -111,21 +112,51 @@ export function Wizard({ step, onStep, place, onPlace, settings, onSettings, onD
       break;
     case "load":
       body = (
-        <Question
-          title="¿Qué tan pesado es el trabajo?"
-          help="Según el esfuerzo físico de la tarea (Tabla 5 de la Res. SRT 30/2023). Ante la duda, elegí la más pesada."
-        >
-          {WORK_CATEGORIES.map((c) => (
+        <div className="flex flex-col gap-8">
+          <Question
+            title="¿Qué tan pesado es el trabajo?"
+            help="Se puede indicar por tipo de esfuerzo o armando la hora con las tareas de la norma."
+          >
             <Option
-              key={c.id}
-              name="load"
-              checked={settings.category === c.id}
-              onChange={() => set("category", c.id)}
-              title={CATEGORY_LABELS[c.id]}
-              value={`${c.meanW} W`}
+              name="metabolicMode"
+              checked={settings.metabolicMode === "category"}
+              onChange={() => set("metabolicMode", "category")}
+              title="Por tipo de esfuerzo"
+              hint="Rápido: liviana, moderada, pesada o muy pesada"
             />
-          ))}
-        </Question>
+            <Option
+              name="metabolicMode"
+              checked={settings.metabolicMode === "tasks"}
+              onChange={() => set("metabolicMode", "tasks")}
+              title="Por tareas"
+              hint="Más preciso: elegís las tareas y cuántos minutos de cada hora ocupan"
+            />
+          </Question>
+          {settings.metabolicMode === "category" ? (
+            <Question
+              title="Tipo de esfuerzo"
+              help="Según el esfuerzo físico de la tarea (Tabla 5 de la Res. SRT 30/2023). Ante la duda, elegí la más pesada."
+            >
+              {WORK_CATEGORIES.map((c) => (
+                <Option
+                  key={c.id}
+                  name="load"
+                  checked={settings.category === c.id}
+                  onChange={() => set("category", c.id)}
+                  title={CATEGORY_LABELS[c.id]}
+                  value={`${c.meanW} W`}
+                />
+              ))}
+            </Question>
+          ) : (
+            <Question
+              title="Las tareas de una hora típica"
+              help="Tareas de la Tabla 4 de la Res. SRT 30/2023. Los descansos no van: se calculan aparte. Si una tarea no está, elegí la más parecida y más pesada."
+            >
+              <TaskMix settings={settings} onTasks={(tasks) => set("tasks", tasks)} />
+            </Question>
+          )}
+        </div>
       );
       break;
     case "acclimatization":

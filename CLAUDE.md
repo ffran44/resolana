@@ -50,7 +50,7 @@ Es mejor que la temperatura sola o el índice de calor porque incluye sol y hume
 ## 4. Alcance del MVP
 
 1. Elegir ubicación: geolocalización o buscador de localidad argentina. Para el buscador usar la **API Georef** (datos.gob.ar), que es oficial y abierta: https://apis.datos.gob.ar/georef/
-2. Elegir **carga de trabajo** y si el trabajador está **aclimatado**.
+2. Elegir **carga de trabajo** (por categoría de la Tabla 5, o por tareas de la Tabla 4 ponderadas por tiempo, §4.2.2) y si el trabajador está **aclimatado**.
 3. Elegir **dónde se trabaja**: *al sol*, *a la sombra al aire libre* o *bajo techo*. Define qué fórmula de TGBH se usa (ver sección 1). Por defecto: **al sol** (es lo conservador). A la sombra se quita solo la radiación directa (queda la difusa y el reflejo del suelo); bajo techo se calcula igual que la sombra y se avisa que es un mínimo (ver `docs/decisiones.md`, 2026-11-28). También se elige **ciudad o campo abierto** (por defecto ciudad: menos viento, más conservador).
 4. Elegir **ropa de trabajo**: ropa común (sin corrección) u otros tipos según la tabla VAR de la norma (ver sección 2). Por defecto: ropa común.
 5. Pronóstico hora por hora (hoy + próximos 2–3 días) de **TGBH estimado** (ya corregido por ropa).
@@ -141,6 +141,7 @@ src/
   data/
     limits.ts          # tabla de valores límite Res. 30/2023 (fuente citada)
     clothing.ts        # tabla VAR por tipo de ropa Res. 30/2023 (fuente citada)
+    metabolicTasks.ts  # Tabla 4: tasa metabólica por tarea (pendiente de revisión del dueño)
 public/
   manifest.webmanifest
 ```
