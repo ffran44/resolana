@@ -11,6 +11,21 @@
 // Fórmulas del TGBH: Res. SRT 30/2023, Anexo §4.1.4 (pág. 13 de 49), igual que ISO 7243:
 //   Con carga solar: TGBH = 0.7·Tnw + 0.2·Tg + 0.1·Ta
 //   Sin carga solar: TGBH = 0.7·Tnw + 0.3·Tg
+//
+// SOMBRA AL AIRE LIBRE (exposure = "shade"): se saca solo la radiación DIRECTA.
+// El trabajador sigue recibiendo la radiación difusa del cielo y el reflejo del
+// suelo de alrededor, que sigue al sol. Poner toda la radiación en cero es la
+// aproximación de "interior" (iWBGT); Buzan et al. (2024) muestran que la
+// sombra al aire libre y el interior dan valores distintos, y con el
+// pronóstico real esa aproximación subestimaba la sombra hasta 5,7 °C
+// (ver docs/decisiones.md, 2026-11-28).
+//   Buzan, J. R., et al. (2024). Implementation and Evaluation of Wet Bulb Globe
+//   Temperature Within Non-Urban Environments in the Community Land Model
+//   Version 5. JAMES, 16, e2023MS003704. https://doi.org/10.1029/2023MS003704
+//
+// SUPUESTO DEL MODELO (Liljegren): la temperatura del suelo es igual a la del
+// aire. Sobre asfalto, losa o chapa al sol el suelo está más caliente y el TGBH
+// real puede ser mayor que el estimado.
 
 import {
   KELVIN,
@@ -21,6 +36,9 @@ import {
   windAt2m,
 } from "./liljegren";
 import { cosSolarZenith, earthSunDistanceFactor } from "./solar";
+
+/** Al sol, o a la sombra al aire libre (sin radiación directa). */
+export type Exposure = "sun" | "shade";
 
 export interface WbgtInput {
   /** Instante del dato (valores instantáneos, no promedios horarios). */
@@ -41,8 +59,8 @@ export interface WbgtInput {
   solarRadiation: number;
   /** Radiación directa en el plano horizontal (W/m²), si el proveedor la da. */
   directRadiation?: number;
-  /** true: el trabajador está al sol. false: a la sombra o bajo techo. */
-  inSun: boolean;
+  /** "sun": al sol. "shade": a la sombra al aire libre (sin la radiación directa). */
+  exposure: Exposure;
   /** Entorno urbano (afecta cómo se baja el viento a 2 m). Por defecto rural. */
   urban?: boolean;
 }
@@ -83,32 +101,34 @@ export function estimateWbgt(input: WbgtInput): WbgtResult {
   const cza = cosSolarZenith(input.date, input.latitude, input.longitude);
   const daytime = cza > 0;
 
-  // A la sombra / bajo techo: sin carga solar directa sobre el trabajador.
-  const rawSolar = input.inSun ? input.solarRadiation : 0;
-  const { solar, fdir } = solarComponents({
-    solar: rawSolar,
-    direct: input.inSun ? input.directRadiation : undefined,
+  // Radiación del lugar, ya ajustada al máximo físico, y su fracción directa.
+  const site = solarComponents({
+    solar: input.solarRadiation,
+    direct: input.directRadiation,
     cza,
     distanceFactor: earthSunDistanceFactor(input.date),
   });
 
   // La estabilidad se evalúa con la radiación del lugar (la sombra no cambia la
-  // atmósfera), ya ajustada al máximo físico como hace el código original.
-  const siteSolar = solarComponents({
-    solar: input.solarRadiation,
-    cza,
-    distanceFactor: earthSunDistanceFactor(input.date),
-  }).solar;
-  const stability = stabilityClass(daytime, input.windSpeed, siteSolar);
+  // atmósfera), como hace el código original.
+  const stability = stabilityClass(daytime, input.windSpeed, site.solar);
   const speed = windAt2m(input.windSpeed, input.windHeight ?? 10, stability, input.urban ?? false);
+
+  // Al sol: toda la radiación. A la sombra: solo la difusa (sin directa), y el
+  // suelo de alrededor sigue iluminado por la global.
+  const onSensor =
+    input.exposure === "sun"
+      ? { solar: site.solar, fdir: site.fdir }
+      : { solar: site.solar * (1 - site.fdir), fdir: 0 };
 
   const state = {
     tairK: input.airTemp + KELVIN,
     rh: input.relativeHumidity / 100,
     pressure: input.pressure,
     speed,
-    solar,
-    fdir,
+    solar: onSensor.solar,
+    fdir: onSensor.fdir,
+    groundSolar: site.solar,
     cza: Math.max(cza, 0),
   };
 
@@ -116,7 +136,7 @@ export function estimateWbgt(input: WbgtInput): WbgtResult {
   const tnw = wetBulbTemperature(state, true) - KELVIN;
   const ta = input.airTemp;
 
-  const formula = input.inSun ? "withSolarLoad" : "withoutSolarLoad";
+  const formula = input.exposure === "sun" ? "withSolarLoad" : "withoutSolarLoad";
   const wbgt =
     formula === "withSolarLoad" ? 0.7 * tnw + 0.2 * tg + 0.1 * ta : 0.7 * tnw + 0.3 * tg;
 

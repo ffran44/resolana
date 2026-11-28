@@ -30,8 +30,8 @@ export const TM_TABLE_RANGE_W = { min: 100, max: 606 } as const;
  * Categorías de tareas según la tasa metabólica ponderada.
  * Anexo §4.2.3, Tabla 5, pág. 22 de 49. La norma aclara que esta clasificación
  * es "informativa": el método usa la TM en W.
- * (El texto extraído del PDF sale desordenado; esta es la lectura de la tabla.
- * Verificar contra el original.)
+ * (El texto extraído del PDF sale desordenado; esta lectura se verificó sobre
+ * la imagen de la página el 2026-11-27, ver docs/decisiones.md.)
  */
 export const METABOLIC_CATEGORIES = [
   { id: "rest", label: "Descanso", meanW: 115, minW: 100, maxW: 125 },
@@ -60,8 +60,10 @@ export type MetabolicCategoryId = (typeof METABOLIC_CATEGORIES)[number]["id"];
  *
  * En ambos casos debe cumplirse B < A.
  *
- * ⚠️ Para el dueño: la general usa A = 33,7 (VLP a 100 W) y la simplificada
- * usa 31,7 (VLA a 100 W). Hay que decidir cuál usa la app (ver docs/decisiones.md).
+ * La general usa A = 33,7 (VLP a 100 W) y la simplificada 31,7 (VLA a 100 W).
+ * Decisión del dueño: la app usa la fórmula general, con A = 33,7 para
+ * aclimatados y A = 31,7 (su propio límite) para no aclimatados
+ * (ver docs/decisiones.md).
  */
 export const WORK_REST = {
   restLimitAtRestA: 33.7,

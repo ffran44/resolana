@@ -50,7 +50,7 @@ describe.skipIf(cases.length === 0)("Liljegren: comparación con el código C or
       windSpeed: inp.wind_speed_m_s,
       windHeight: inp.wind_height_m,
       solarRadiation: inp.solar_w_m2,
-      inSun: true,
+      exposure: "sun",
       urban: inp.urban === 1,
     });
     expect(Math.abs(r.windSpeed2m - c.expected.windSpeed2m)).toBeLessThanOrEqual(TOL.wind);

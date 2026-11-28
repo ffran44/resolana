@@ -22,6 +22,7 @@ export function NowCard({ hour, settings }: { hour: HourResult; settings: Settin
   const v = describeHour(hour, settings);
   const t = TONE[v.tone];
   const hh = String(localHour(hour.time)).padStart(2, "0");
+  const peak = hour.status === "ok" ? `${String(localHour(hour.peakTime)).padStart(2, "0")}:00` : "";
   const rest = hour.status === "ok" && hour.workMinutes !== null && hour.workMinutes < 60 ? 60 - hour.workMinutes : null;
 
   return (
@@ -81,6 +82,18 @@ export function NowCard({ hour, settings }: { hour: HourResult; settings: Settin
                 : "sin carga solar: 0,7·Tnw + 0,3·Tg"}
               . Tg y Tnw estimados con el modelo de Liljegren et al. (2008).
             </p>
+            <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 text-sm text-muted">
+              <li>
+                Se usa el peor momento de la hora: los valores son los de las {peak}.
+              </li>
+              {settings.workplace !== "sun" && (
+                <li>A la sombra se cuenta la radiación del cielo y el reflejo del suelo, sin el sol directo.</li>
+              )}
+              <li>
+                El modelo supone el suelo a la temperatura del aire: sobre asfalto, losa o chapa al sol el TGBH real
+                puede ser mayor.
+              </li>
+            </ul>
           </dl>
         </details>
       )}

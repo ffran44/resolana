@@ -13,7 +13,7 @@ Leyenda: ✅ hecho · 🔜 próximo · ⏳ espera una decisión o acción del du
 - ✅ Cálculo del TGBH (modelo de Liljegren) con tests.
 - ✅ Valores límite (VLP y VLA), corrección por ropa (VAR) y régimen trabajo–descanso de la Res. SRT 30/2023, con citas.
 - ✅ Pronóstico de Open-Meteo y buscador de localidades con Georef, los dos pedidos desde el servidor.
-- ✅ Asistente paso a paso la primera vez (ubicación, carga, aclimatación, sol o sombra, descanso a la sombra y ropa). Después se edita tocando el resumen.
+- ✅ Asistente paso a paso la primera vez (ubicación, carga, aclimatación, sol / sombra / bajo techo, descanso a la sombra, ciudad o campo y ropa). Después se edita tocando el resumen.
 - ✅ Pantalla principal con estilo editorial (skill diagram-design):
   - **reloj de la hora**: trabajo y descanso en una esfera de 60 minutos;
   - **reloj del día**: las 24 horas, la línea del límite, la banda de día y noche, y las mejores horas;
@@ -56,9 +56,17 @@ Objetivo: una versión publicada que se pueda mostrar a técnicos de Seguridad e
 
 Se ordenan según lo que salga de la fase 2.
 
+Hecho el 2026-11-28 (precisión, ver decisiones.md):
+- ✅ Peor momento de cada hora (comienzo o final), no solo el comienzo.
+- ✅ Sombra al aire libre con radiación difusa y reflejo del suelo (antes, radiación cero).
+- ✅ Opción "bajo techo" con aviso de que es un mínimo.
+- ✅ Entorno ciudad o campo abierto (por defecto ciudad, lo conservador).
+- ✅ Aviso de menor precisión para los días 2 y 3, y supuestos del modelo en el detalle técnico.
+
+Pendiente:
+
 - 💡 **Modo avanzado de tasa metabólica:** elegir la tarea concreta (Tabla 4 de la norma) o combinar tareas, con la TM ponderada en la hora (§4.2.2).
 - 💡 **Ropa o tareas que cambian dentro de la hora:** VAR y TGBH ponderados (§4.1.5 y §4.1.6).
-- 💡 **Entorno urbano o rural** como opción (hoy se asume rural).
 - 💡 **Evaluar el SMN** como proveedor de datos, o como segunda fuente para comparar.
 - 💡 **Mostrar la incertidumbre** de la estimación (por ejemplo, un rango en lugar de un número exacto).
 - 💡 **Planificador de jornada:** elegir horario de entrada y salida y ver el total de trabajo efectivo.

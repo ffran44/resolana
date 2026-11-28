@@ -142,16 +142,48 @@ export function Wizard({ step, onStep, place, onPlace, settings, onSettings, onD
     case "where":
       body = (
         <div className="flex flex-col gap-8">
-          <Question title="¿Dónde trabaja?">
-            <Option name="sun" checked={settings.inSun} onChange={() => set("inSun", true)} title="Al sol" />
-            <Option name="sun" checked={!settings.inSun} onChange={() => set("inSun", false)} title="A la sombra o bajo techo" />
+          <Question title="¿Dónde trabaja?" help="Ante la duda, elegí al sol.">
+            <Option name="workplace" checked={settings.workplace === "sun"} onChange={() => set("workplace", "sun")} title="Al sol" />
+            <Option
+              name="workplace"
+              checked={settings.workplace === "shade"}
+              onChange={() => set("workplace", "shade")}
+              title="A la sombra, al aire libre"
+              hint="Bajo un árbol, un toldo o media sombra"
+            />
+            <Option
+              name="workplace"
+              checked={settings.workplace === "indoors"}
+              onChange={() => set("workplace", "indoors")}
+              title="Bajo techo"
+              hint="Galpón, nave o interior. Es una estimación mínima"
+            />
           </Question>
-          {settings.inSun && (
+          {settings.workplace === "sun" && (
             <Question title="¿Y dónde descansa?">
               <Option name="rest" checked={!settings.restInShade} onChange={() => set("restInShade", false)} title="Ahí mismo, al sol" />
               <Option name="rest" checked={settings.restInShade} onChange={() => set("restInShade", true)} title="A la sombra" />
             </Question>
           )}
+          <Question
+            title="¿Cómo es la zona?"
+            help="Con menos viento el calor pega más. Ante la duda, elegí ciudad."
+          >
+            <Option
+              name="urban"
+              checked={settings.urban}
+              onChange={() => set("urban", true)}
+              title="Ciudad o pueblo"
+              hint="Edificios y árboles frenan el viento"
+            />
+            <Option
+              name="urban"
+              checked={!settings.urban}
+              onChange={() => set("urban", false)}
+              title="Campo abierto"
+              hint="Ruta, campo o zona sin reparo"
+            />
+          </Question>
         </div>
       );
       break;

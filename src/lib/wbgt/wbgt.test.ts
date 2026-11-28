@@ -18,7 +18,7 @@ function input(overrides: Partial<WbgtInput> = {}): WbgtInput {
     pressure: 1010,
     windSpeed: 3,
     solarRadiation: 900,
-    inSun: true,
+    exposure: "sun",
     ...overrides,
   };
 }
@@ -76,9 +76,58 @@ describe("estimateWbgt: comportamiento físico", () => {
 
   it("a la sombra el TGBH es menor que al sol", () => {
     const sun = estimateWbgt(input());
-    const shade = estimateWbgt(input({ inSun: false }));
+    const shade = estimateWbgt(input({ exposure: "shade" }));
     expect(shade.formula).toBe("withoutSolarLoad");
     expect(shade.wbgt).toBeLessThan(sun.wbgt);
+  });
+});
+
+describe("sombra al aire libre (sin directa, con difusa y reflejo del suelo)", () => {
+  // Mismo día: 900 W/m² globales, de los cuales 650 son directos (250 difusos).
+  const sunny = { solarRadiation: 900, directRadiation: 650 };
+
+  it("a la sombra sigue llegando radiación: Tg queda por encima de la del aire", () => {
+    const shade = estimateWbgt(input({ ...sunny, exposure: "shade" }));
+    expect(shade.tg).toBeGreaterThan(shade.ta + 1);
+  });
+
+  it("da más que la aproximación de interior (toda la radiación en cero)", () => {
+    const shade = estimateWbgt(input({ ...sunny, exposure: "shade" }));
+    const indoorApprox = estimateWbgt(input({ solarRadiation: 0, exposure: "shade" }));
+    expect(shade.wbgt).toBeGreaterThan(indoorApprox.wbgt + 0.5);
+  });
+
+  it("con cielo nublado (todo difuso) la sombra se acerca al sol", () => {
+    const overcast = { solarRadiation: 300, directRadiation: 0 };
+    const sun = estimateWbgt(input({ ...overcast, exposure: "sun" }));
+    const shade = estimateWbgt(input({ ...overcast, exposure: "shade" }));
+    // Sin directa, el globo recibe lo mismo; solo cambia la fórmula (0,3·Tg vs 0,2·Tg + 0,1·Ta).
+    expect(shade.tg).toBeCloseTo(sun.tg, 6);
+    expect(shade.tnw).toBeCloseTo(sun.tnw, 6);
+  });
+
+  it("más radiación directa → más diferencia entre sol y sombra", () => {
+    const diff = (direct: number) =>
+      estimateWbgt(input({ solarRadiation: 900, directRadiation: direct, exposure: "sun" })).wbgt -
+      estimateWbgt(input({ solarRadiation: 900, directRadiation: direct, exposure: "shade" })).wbgt;
+    expect(diff(800)).toBeGreaterThan(diff(300));
+  });
+
+  it("de noche sol y sombra dan el mismo Tg y Tnw", () => {
+    const night = { date: new Date("2026-01-15T06:00:00Z"), solarRadiation: 0 };
+    const sun = estimateWbgt(input({ ...night, exposure: "sun" }));
+    const shade = estimateWbgt(input({ ...night, exposure: "shade" }));
+    expect(shade.tg).toBeCloseTo(sun.tg, 6);
+    expect(shade.tnw).toBeCloseTo(sun.tnw, 6);
+  });
+});
+
+describe("entorno urbano", () => {
+  it("en la ciudad el viento a 2 m es menor y el TGBH al sol, mayor", () => {
+    const rural = estimateWbgt(input());
+    const urban = estimateWbgt(input({ urban: true }));
+    expect(urban.windSpeed2m).toBeLessThan(rural.windSpeed2m);
+    expect(urban.wbgt).toBeGreaterThan(rural.wbgt);
   });
 
   it("más humedad → TGBH más alto", () => {

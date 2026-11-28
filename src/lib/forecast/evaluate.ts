@@ -2,7 +2,7 @@
 // Es la lógica que usa la pantalla principal, sin nada de UI.
 
 import { METABOLIC_CATEGORIES, type MetabolicCategoryId } from "@/data/limits";
-import type { ClothingId } from "@/data/clothing";
+import { CLOTHING, type ClothingId } from "@/data/clothing";
 import {
   actionLimit,
   assess,
@@ -13,7 +13,7 @@ import {
   workMinutesPerHour,
   type RiskLevel,
 } from "@/lib/limits";
-import { estimateWbgt, type WbgtResult } from "@/lib/wbgt";
+import { estimateWbgt, type Exposure, type WbgtResult } from "@/lib/wbgt";
 import type { HourlyWeather } from "@/lib/weather/types";
 
 export const TIME_ZONE = "America/Argentina/Buenos_Aires";
@@ -21,15 +21,31 @@ export const TIME_ZONE = "America/Argentina/Buenos_Aires";
 /** Categorías que puede elegir el usuario (el "descanso" no es una tarea). */
 export type WorkCategoryId = Exclude<MetabolicCategoryId, "rest">;
 
+/**
+ * Dónde se trabaja.
+ * - "sun": al sol.
+ * - "shade": a la sombra al aire libre (árbol, toldo, media sombra).
+ * - "indoors": bajo techo. El pronóstico no permite estimar un interior: se
+ *   calcula como la sombra al aire libre, que es un piso. Un galpón con techo
+ *   de chapa o con fuentes de calor puede estar más caliente; la app lo avisa.
+ */
+export type Workplace = "sun" | "shade" | "indoors";
+
 export interface Settings {
   category: WorkCategoryId;
   acclimatized: boolean;
-  inSun: boolean;
+  workplace: Workplace;
   /**
    * Solo cuenta si se trabaja al sol: el descanso se hace a la sombra en el
-   * mismo lugar. Entonces B (TGBH en zona de descanso) es el TGBH sin carga solar.
+   * mismo lugar. Entonces B (TGBH en zona de descanso) es el TGBH a la sombra.
    */
   restInShade: boolean;
+  /**
+   * Entorno urbano (ciudad o pueblo): edificios y árboles frenan el viento a la
+   * altura de la persona, y con menos viento el TGBH sube. Por eso, ante la
+   * duda, se asume urbano (lado conservador).
+   */
+  urban: boolean;
   clothing: ClothingId;
 }
 
@@ -37,10 +53,39 @@ export interface Settings {
 export const DEFAULT_SETTINGS: Settings = {
   category: "veryHeavy",
   acclimatized: false,
-  inSun: true,
+  workplace: "sun",
   restInShade: false,
+  urban: true,
   clothing: "workClothes",
 };
+
+const WORK_CATEGORY_IDS: readonly WorkCategoryId[] = ["light", "moderate", "heavy", "veryHeavy"];
+const WORKPLACES: readonly Workplace[] = ["sun", "shade", "indoors"];
+
+/**
+ * Lee ajustes guardados (por ejemplo, de una versión anterior de la app) y
+ * devuelve ajustes válidos. Lo que falte o sea inválido toma el valor
+ * conservador por defecto. Versiones viejas guardaban `inSun` (true/false):
+ * false se traduce a "a la sombra".
+ */
+export function normalizeSettings(raw: unknown): Settings {
+  const s = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  const pick = <T>(value: unknown, allowed: readonly T[], fallback: T): T =>
+    allowed.includes(value as T) ? (value as T) : fallback;
+  const bool = (value: unknown, fallback: boolean) => (typeof value === "boolean" ? value : fallback);
+
+  const legacyWorkplace =
+    typeof s.inSun === "boolean" ? (s.inSun ? "sun" : "shade") : undefined;
+
+  return {
+    category: pick(s.category, WORK_CATEGORY_IDS, DEFAULT_SETTINGS.category),
+    acclimatized: bool(s.acclimatized, DEFAULT_SETTINGS.acclimatized),
+    workplace: pick(s.workplace ?? legacyWorkplace, WORKPLACES, DEFAULT_SETTINGS.workplace),
+    restInShade: bool(s.restInShade, DEFAULT_SETTINGS.restInShade),
+    urban: bool(s.urban, DEFAULT_SETTINGS.urban),
+    clothing: pick(s.clothing, CLOTHING.map((c) => c.id as ClothingId), DEFAULT_SETTINGS.clothing),
+  };
+}
 
 /**
  * Tasa metabólica de una categoría: el valor medio de la Tabla 5
@@ -71,13 +116,20 @@ export type HourResult =
       detail: WbgtResult;
       /** TGBHef en la zona de descanso usado en el régimen (null si no hizo falta calcularlo). */
       restWbgt: number | null;
+      /**
+       * Instante de la hora en el que se dio el peor valor (el que se usa):
+       * el comienzo o el final de la hora.
+       */
+      peakTime: Date;
     };
 
-export function evaluateHour(
-  hour: HourlyWeather,
-  location: { latitude: number; longitude: number },
-  settings: Settings,
-): HourResult {
+type Location = { latitude: number; longitude: number };
+
+/**
+ * Evalúa UN instante del pronóstico. La pantalla usa evaluateHour, que toma
+ * el peor de los dos extremos de la hora.
+ */
+export function evaluateInstant(hour: HourlyWeather, location: Location, settings: Settings): HourResult {
   const { airTemp, relativeHumidity, pressure, windSpeed10m, solarRadiation } = hour;
   if (
     airTemp === null ||
@@ -90,7 +142,7 @@ export function evaluateHour(
     return { time: hour.time, status: "noData" };
   }
 
-  const wbgtFor = (inSun: boolean) =>
+  const wbgtFor = (exposure: Exposure) =>
     estimateWbgt({
       date: hour.time,
       latitude: location.latitude,
@@ -101,12 +153,18 @@ export function evaluateHour(
       windSpeed: windSpeed10m,
       solarRadiation,
       directRadiation: hour.directRadiation ?? undefined,
-      inSun,
+      exposure,
+      urban: settings.urban,
     });
 
+  // Bajo techo se calcula como sombra al aire libre (ver Workplace).
+  const exposure: Exposure = settings.workplace === "sun" ? "sun" : "shade";
+
   let detail: WbgtResult;
+  let restDetail: WbgtResult | null = null;
   try {
-    detail = wbgtFor(settings.inSun);
+    detail = wbgtFor(exposure);
+    if (settings.workplace === "sun" && settings.restInShade) restDetail = wbgtFor("shade");
   } catch {
     return { time: hour.time, status: "noData" };
   }
@@ -119,9 +177,9 @@ export function evaluateHour(
   let restWbgt: number | null = null;
   if (a.level === "abovePermissible") {
     // Fórmula general del Anexo §9.1 (decisión del dueño).
-    // B: si se trabaja al sol y se descansa a la sombra, B es el TGBH sin carga
-    // solar (con la misma ropa). Si no, se descansa ahí mismo (B = C), que es lo
-    // conservador.
+    // B: si se trabaja al sol y se descansa a la sombra, B es el TGBH a la
+    // sombra (con la misma ropa). Si no, se descansa ahí mismo (B = C), que es
+    // lo conservador.
     // A: límite en la zona de descanso con TM = 100 W. Para no aclimatados se
     // usa su propio límite (VLA), confirmado por el dueño — ver docs/decisiones.md.
     const restLimitA = roundDown01(
@@ -129,10 +187,9 @@ export function evaluateHour(
         ? permissibleLimit(REST_METABOLIC_RATE_W)
         : actionLimit(REST_METABOLIC_RATE_W),
     );
-    const restWbgtB =
-      settings.inSun && settings.restInShade
-        ? roundUp01(effectiveWbgt(wbgtFor(false).wbgt, settings.clothing))
-        : a.wbgtEffective;
+    const restWbgtB = restDetail
+      ? roundUp01(effectiveWbgt(restDetail.wbgt, settings.clothing))
+      : a.wbgtEffective;
     restWbgt = restWbgtB;
     workMinutes = workMinutesPerHour({
       restLimitA,
@@ -153,7 +210,45 @@ export function evaluateHour(
     workMinutes,
     detail,
     restWbgt,
+    peakTime: hour.time,
   };
+}
+
+const HOUR_MS = 60 * 60 * 1000;
+
+/** Orden de gravedad: menos minutos de trabajo es peor; a igualdad, más TGBH. */
+function severity(r: Extract<HourResult, { status: "ok" }>): [number, number] {
+  return [r.workMinutes === null ? -1 : r.workMinutes, -r.wbgtEffective];
+}
+
+/**
+ * Evalúa la hora que va de `start` a `end` (una hora después) y se queda con
+ * el PEOR de los dos instantes (CLAUDE.md §8: "usar el valor más alto de TGBH
+ * dentro de esa hora"). Los datos del pronóstico son instantáneos y el calor
+ * cambia dentro de la hora: de mañana sube hasta el final, de tarde baja.
+ * Con el pronóstico real, mirar solo el comienzo subestimaba el TGBH 0,5 a
+ * 1 °C en promedio y hasta 3,3 °C (docs/decisiones.md, 2026-11-28).
+ *
+ * Si falta el instante final (o no es la hora siguiente), la hora queda
+ * "sin dato": no se inventa.
+ */
+export function evaluateHour(
+  start: HourlyWeather,
+  end: HourlyWeather | null,
+  location: Location,
+  settings: Settings,
+): HourResult {
+  if (!end || end.time.getTime() - start.time.getTime() !== HOUR_MS) {
+    return { time: start.time, status: "noData" };
+  }
+  const a = evaluateInstant(start, location, settings);
+  const b = evaluateInstant(end, location, settings);
+  if (a.status !== "ok" || b.status !== "ok") return { time: start.time, status: "noData" };
+
+  const [aMin, aWbgt] = severity(a);
+  const [bMin, bWbgt] = severity(b);
+  const worse = bMin < aMin || (bMin === aMin && bWbgt < aWbgt) ? b : a;
+  return { ...worse, time: start.time };
 }
 
 const dayFormatter = new Intl.DateTimeFormat("es-AR", {
@@ -198,8 +293,9 @@ export function evaluateForecast(
   const startOfHour = new Date(now);
   startOfHour.setUTCMinutes(0, 0, 0);
   const results = hours
-    .filter((h) => h.time.getTime() >= startOfHour.getTime())
-    .map((h) => evaluateHour(h, location, settings));
+    .map((h, i) => ({ h, next: hours[i + 1] ?? null }))
+    .filter(({ h }) => h.time.getTime() >= startOfHour.getTime())
+    .map(({ h, next }) => evaluateHour(h, next, location, settings));
 
   const byDay = new Map<string, HourResult[]>();
   for (const r of results) {

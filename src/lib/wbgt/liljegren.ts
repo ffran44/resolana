@@ -76,10 +76,17 @@ export interface MeteoState {
   pressure: number;
   /** Viento a 2 m (m/s). */
   speed: number;
-  /** Radiación solar global horizontal (W/m²). */
+  /** Radiación solar global horizontal que le llega al globo / mecha (W/m²). */
   solar: number;
   /** Fracción directa de la radiación (0–1). */
   fdir: number;
+  /**
+   * Radiación global que ilumina el suelo alrededor (W/m²), de la que sale el
+   * reflejo que recibe el sensor desde abajo. Por defecto es igual a `solar`
+   * (como en el modelo original). A la sombra de un toldo o un árbol el suelo
+   * de alrededor sigue al sol, así que se pasa la radiación global del lugar.
+   */
+  groundSolar?: number;
   /** Coseno del ángulo cenital. */
   cza: number;
 }
@@ -92,14 +99,18 @@ export function globeTemperature(m: MeteoState): number {
     const tref = 0.5 * (prev + m.tairK);
     const h = sphereHeatTransfer(tref, m.pressure, m.speed);
     const directTerm = m.fdir > 0 ? m.fdir * (1 / (2 * m.cza) - 1) : 0;
+    // Original: solar·(directTerm + 1 + ALB_SFC). Se separa el reflejo del
+    // suelo (ALB_SFC·groundSolar) para poder modelar la sombra; con
+    // groundSolar = solar da exactamente lo mismo.
+    const ground = m.groundSolar ?? m.solar;
     const tg = Math.pow(
       0.5 *
         (atmosphericEmissivity(m.tairK, m.rh) * Math.pow(m.tairK, 4) +
           EMIS_SFC * Math.pow(tsfc, 4)) -
         (h / (STEFAN_BOLTZMANN * EMIS_GLOBE)) * (prev - m.tairK) +
-        (m.solar / (2 * STEFAN_BOLTZMANN * EMIS_GLOBE)) *
+        (1 / (2 * STEFAN_BOLTZMANN * EMIS_GLOBE)) *
           (1 - ALB_GLOBE) *
-          (directTerm + 1 + ALB_SFC),
+          (m.solar * (directTerm + 1) + ALB_SFC * ground),
       0.25,
     );
     if (Math.abs(tg - prev) < CONVERGENCE) return tg;
@@ -126,6 +137,8 @@ export function wetBulbTemperature(m: MeteoState, natural = true): number {
     const h = cylinderHeatTransfer(tref, m.pressure, m.speed);
     const directTerm =
       m.fdir > 0 ? m.fdir * (Math.tan(sza) / Math.PI + (0.25 * D_WICK) / L_WICK) : 0;
+    // Igual que en el globo: el reflejo del suelo va aparte (ver groundSolar).
+    const ground = m.groundSolar ?? m.solar;
     const fatm =
       STEFAN_BOLTZMANN *
         EMIS_WICK *
@@ -134,8 +147,7 @@ export function wetBulbTemperature(m: MeteoState, natural = true): number {
             EMIS_SFC * Math.pow(tsfc, 4)) -
           Math.pow(prev, 4)) +
       (1 - ALB_WICK) *
-        m.solar *
-        ((1 - m.fdir) * (1 + (0.25 * D_WICK) / L_WICK) + directTerm + ALB_SFC);
+        (m.solar * ((1 - m.fdir) * (1 + (0.25 * D_WICK) / L_WICK) + directTerm) + ALB_SFC * ground);
     const ewick = saturationVaporPressure(prev);
     const density = (m.pressure * 100) / (R_AIR * tref);
     const sc = viscosity(tref) / (density * diffusivity(tref, m.pressure));

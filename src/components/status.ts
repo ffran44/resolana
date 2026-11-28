@@ -1,7 +1,7 @@
 // Cómo se muestra cada estado: tono (color del semáforo) y textos.
 // El color nunca va solo: siempre hay un texto que dice lo mismo.
 
-import type { HourResult } from "@/lib/forecast/evaluate";
+import type { HourResult, Settings } from "@/lib/forecast/evaluate";
 
 export type Tone = "ok" | "warn" | "bad" | "none";
 
@@ -17,7 +17,7 @@ export interface StatusView {
   advice: string;
 }
 
-export function describeHour(h: HourResult, opts: { restInShade: boolean; inSun: boolean }): StatusView {
+export function describeHour(h: HourResult, opts: Pick<Settings, "restInShade" | "workplace">): StatusView {
   if (h.status === "noData") {
     return {
       tone: "none",
@@ -47,7 +47,7 @@ export function describeHour(h: HourResult, opts: { restInShade: boolean; inSun:
   }
   if (h.workMinutes === null) {
     const tip =
-      opts.inSun && !opts.restInShade ? " Probá eligiendo descanso a la sombra." : "";
+      opts.workplace === "sun" && !opts.restInShade ? " Probá eligiendo descanso a la sombra." : "";
     return {
       tone: "bad",
       badge: "Supera el límite",

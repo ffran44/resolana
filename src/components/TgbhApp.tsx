@@ -3,7 +3,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CLOTHING } from "@/data/clothing";
 import { OFFICIAL_DATA_CONFIRMED } from "@/data/limits";
-import { DEFAULT_SETTINGS, TIME_ZONE, evaluateForecast, localHour, type Settings } from "@/lib/forecast/evaluate";
+import {
+  DEFAULT_SETTINGS,
+  TIME_ZONE,
+  evaluateForecast,
+  localHour,
+  normalizeSettings,
+  type Settings,
+} from "@/lib/forecast/evaluate";
 import { fromDTO, type ForecastDTO } from "@/lib/weather/dto";
 import type { Forecast } from "@/lib/weather/types";
 import { DayClock } from "./DayClock";
@@ -51,6 +58,12 @@ const timeFormat = new Intl.DateTimeFormat("es-AR", {
 });
 const tabFormat = new Intl.DateTimeFormat("es-AR", { timeZone: TIME_ZONE, weekday: "short", day: "numeric" });
 
+const WORKPLACE_TEXT: Record<Settings["workplace"], string> = {
+  sun: "Al sol",
+  shade: "A la sombra",
+  indoors: "Bajo techo",
+};
+
 /** Chips con el resumen de los datos; cada uno abre el asistente en su paso. */
 function SettingsSummary(props: { place: SelectedPlace; settings: Settings; onEdit: (step: StepId) => void }) {
   const { settings: s } = props;
@@ -59,7 +72,7 @@ function SettingsSummary(props: { place: SelectedPlace; settings: Settings; onEd
     { step: "place", text: props.place.label },
     { step: "load", text: `Carga ${CATEGORY_LABELS[s.category].toLowerCase()}` },
     { step: "acclimatization", text: s.acclimatized ? "Aclimatado" : "No aclimatado" },
-    { step: "where", text: s.inSun ? (s.restInShade ? "Al sol · descansa a la sombra" : "Al sol") : "A la sombra" },
+    { step: "where", text: `${WORKPLACE_TEXT[s.workplace]}${s.workplace === "sun" && s.restInShade ? " · descansa a la sombra" : ""} · ${s.urban ? "ciudad" : "campo abierto"}` },
     { step: "clothing", text: clothing && clothing.var > 0 ? `Ropa +${String(clothing.var).replace(".", ",")} °C` : "Ropa común" },
   ];
   return (
@@ -137,8 +150,9 @@ export function TgbhApp() {
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect -- lectura única de localStorage al montar */
     const savedPlace = readStorage<SelectedPlace>(PLACE_KEY);
-    const savedSettings = readStorage<Partial<Settings>>(SETTINGS_KEY);
-    if (savedSettings) setSettings({ ...DEFAULT_SETTINGS, ...savedSettings });
+    const savedSettings = readStorage<unknown>(SETTINGS_KEY);
+    // normalizeSettings también traduce lo guardado por versiones anteriores.
+    if (savedSettings) setSettings(normalizeSettings(savedSettings));
     if (savedPlace && savedSettings) {
       setPlace(savedPlace);
       setSetupDone(true);
@@ -209,6 +223,14 @@ export function TgbhApp() {
 
       {place && <SettingsSummary place={place} settings={settings} onEdit={(s) => setWizardStep(STEPS.indexOf(s))} />}
 
+      {settings.workplace === "indoors" && (
+        <p className="rounded-control border border-dashed border-rule-strong px-4 py-3 text-sm text-pretty">
+          <strong>Bajo techo, el resultado es un mínimo.</strong> El pronóstico no mide el interior: se calcula como
+          si fuera sombra al aire libre. Un galpón con techo de chapa, poca ventilación o fuentes de calor (hornos,
+          motores, vapor) puede estar bastante más caliente. Ahí hay que medir el TGBH con instrumento.
+        </p>
+      )}
+
       {loading && !forecast && (
         <p role="status" className="label">
           Cargando pronóstico…
@@ -255,6 +277,13 @@ export function TgbhApp() {
               ))}
             </div>
           </div>
+
+          {selectedDay > 0 && (
+            <p className="text-sm text-muted text-pretty">
+              Pronóstico a {selectedDay} {selectedDay === 1 ? "día" : "días"}: es menos preciso que el de hoy y puede
+              cambiar. Volvé a revisarlo ese mismo día antes de organizar el trabajo.
+            </p>
+          )}
 
           <div className="flex flex-col gap-3 rounded-card bg-panel px-3 py-4 shadow-card">
             {day.bestHours.length > 0 && (

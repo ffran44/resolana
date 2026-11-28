@@ -9,7 +9,7 @@
 
 Una web app (PWA instalable, **sin App Store ni Play Store**) que le dice a un trabajador, a un capataz o a un profesional de Seguridad e Higiene **cuánto se puede trabajar y cuánto hay que descansar según el calor**, usando el índice **TGBH / WBGT** y la normativa argentina.
 
-Nombre: **Resolana** (decidido el 2026-11-26; falta verificar que no esté registrado como marca en el INPI). Logo: `src/components/Logo.tsx`; íconos con `scripts/make_icons.py`.
+Nombre: **Resolana** (decidido el 2026-11-26; búsqueda en el INPI hecha el 2026-11-27, ver `docs/decisiones.md`). Logo: `src/components/Logo.tsx`; íconos con `scripts/make_icons.py`.
 
 ### Qué es el WBGT / TGBH
 
@@ -51,7 +51,7 @@ Es mejor que la temperatura sola o el índice de calor porque incluye sol y hume
 
 1. Elegir ubicación: geolocalización o buscador de localidad argentina. Para el buscador usar la **API Georef** (datos.gob.ar), que es oficial y abierta: https://apis.datos.gob.ar/georef/
 2. Elegir **carga de trabajo** y si el trabajador está **aclimatado**.
-3. Elegir **dónde se trabaja**: *al sol* o *a la sombra / bajo techo*. Define qué fórmula de TGBH se usa (ver sección 1). Por defecto: **al sol** (es lo conservador).
+3. Elegir **dónde se trabaja**: *al sol*, *a la sombra al aire libre* o *bajo techo*. Define qué fórmula de TGBH se usa (ver sección 1). Por defecto: **al sol** (es lo conservador). A la sombra se quita solo la radiación directa (queda la difusa y el reflejo del suelo); bajo techo se calcula igual que la sombra y se avisa que es un mínimo (ver `docs/decisiones.md`, 2026-11-28). También se elige **ciudad o campo abierto** (por defecto ciudad: menos viento, más conservador).
 4. Elegir **ropa de trabajo**: ropa común (sin corrección) u otros tipos según la tabla VAR de la norma (ver sección 2). Por defecto: ropa común.
 5. Pronóstico hora por hora (hoy + próximos 2–3 días) de **TGBH estimado** (ya corregido por ropa).
 6. Semáforo + recomendación de régimen trabajo/descanso según la tabla de la Res. 30/2023.
@@ -112,7 +112,7 @@ Es un tema de salud laboral. Reglas obligatorias:
   - Si no se indica aclimatación → asumir **no aclimatado**.
   - Si no se indica la ropa → asumir **ropa común** (VAR 0), pero mostrar claramente que se asumió eso, porque otra ropa solo puede empeorar el resultado.
   - Si la carga de trabajo está entre dos categorías → usar la **más pesada**.
-  - Para cada hora, usar el **valor más alto** de TGBH dentro de esa hora si el proveedor da más detalle.
+  - Para cada hora, usar el **valor más alto** de TGBH dentro de esa hora: se evalúan el comienzo y el final de la hora y se usa el peor (`evaluateHour`).
   - Al comparar contra el límite, **redondear el TGBH hacia arriba** (a 0,1 °C) y nunca hacia abajo.
   - Si falta un dato meteorológico para una hora → no inventarlo: mostrar esa hora como "sin dato".
 - Mostrar siempre la hora del dato y la fuente.

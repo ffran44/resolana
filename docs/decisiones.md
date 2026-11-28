@@ -212,3 +212,47 @@ Se buscó en el buscador público de marcas del INPI con la denominación "conti
 - **Vencimientos:** según la columna de vencimiento, siguen vigentes los de clase 33 (bebidas, hasta 2028), clase 25 (ropa, hasta 2029) y **clase 41 ("RESOLANA", mixta, hasta 2035; educación, formación y entretenimiento)**. El de clase 44 (salud) venció en 2016.
 
 **Límites de esta búsqueda:** fue literal ("contiene"), no fonética, y no es asesoramiento legal. Antes de presentar la solicitud conviene que lo revise un agente de la propiedad industrial, sobre todo por la clase 41 si la app llegara a ofrecer capacitación.
+
+## 2026-11-28 — Mejoras de precisión del cálculo
+
+Se revisó el cálculo buscando dónde la app podía **subestimar** el calor (equivocarse para el lado peligroso). Se midió con el pronóstico real de Open-Meteo del 28/11/2026 para CABA, Resistencia y Mendoza (3 días, de 6 a 20 h). El dueño pidió implementar todas las mejoras.
+
+### 1. El peor momento de cada hora
+
+**Antes:** cada hora se evaluaba con el dato del comienzo (la fila "14 h" usaba el pronóstico de las 14:00). De mañana el calor sigue subiendo hasta las 15:00.
+**Medición:** mirar solo el comienzo subestimaba el TGBH al sol en **0,5 a 1 °C en promedio y hasta 3,3 °C**.
+**Decisión:** `evaluateHour` evalúa el comienzo y el final de la hora (los datos de Open-Meteo son instantáneos) y se queda con el peor: menos minutos de trabajo y, a igualdad, más TGBH. Así se cumple la regla de CLAUDE.md §8 ("valor más alto dentro de la hora"). Si falta el final de la hora, la hora queda "sin dato" (no se inventa). El detalle técnico dice de qué instante es el valor.
+**Por qué no 15 minutos:** Open-Meteo tiene datos cada 15 minutos, pero son propios solo para Europa central y Norteamérica; en el resto del mundo se interpolan de los horarios (https://open-meteo.com/), así que para Argentina no agregan información.
+
+### 2. Sombra al aire libre con radiación difusa
+
+**Antes:** "a la sombra" ponía toda la radiación solar en cero. Eso es la aproximación de **interior** (iWBGT), no la de sombra al aire libre: a la sombra de un árbol o un toldo sigue llegando la radiación difusa del cielo y el reflejo del suelo de alrededor, que está al sol.
+**Fuente:** Buzan et al. (2024), *Implementation and Evaluation of Wet Bulb Globe Temperature Within Non-Urban Environments in the Community Land Model Version 5*, JAMES 16, e2023MS003704 (https://doi.org/10.1029/2023MS003704). Describen que la "sombra" suele aproximarse poniendo la radiación en cero (lo que llaman "indoor") y comparan esa aproximación con condiciones de sombra al aire libre, que dan distinto. Se buscó también en Kong y Huber (2022), pero el texto no fue accesible y su código (PyWBGT) no trae un cálculo de sombra.
+**Medición:** la sombra con radiación cero subestimaba el TGBH a la sombra en **0,8 a 1,9 °C en promedio y hasta 5,7 °C**. Afectaba a quien trabaja a la sombra y al "descanso a la sombra" (subía los minutos de trabajo permitidos).
+**Decisión:** a la sombra se saca solo la radiación **directa** (fracción directa = 0) y el sensor recibe la difusa (global × (1 − fracción directa)). El reflejo del suelo se calcula con la radiación global del lugar (el suelo de alrededor sigue al sol). Para eso se separó en `liljegren.ts` el término de reflejo del suelo (`groundSolar`); con `groundSolar = solar` da exactamente el modelo original (los 240 casos de referencia siguen pasando). Se usa la fórmula sin carga solar (0,7·Tnw + 0,3·Tg), como pide la norma.
+**Supuesto:** se toma toda la difusa del cielo aunque un toldo tape parte del cielo. Es el lado conservador.
+
+### 3. "Bajo techo" separado de "a la sombra"
+
+**Decisión:** nueva opción "Bajo techo". El pronóstico no puede estimar un interior (techo de chapa, ventilación, hornos o motores), así que se calcula igual que la sombra al aire libre, como **mínimo**, y la app muestra un aviso fijo de que el interior puede estar más caliente y hay que medir con instrumento. Se descartó calcularlo con radiación cero porque da menos que la sombra exterior, y un galpón de chapa suele estar peor.
+
+### 4. Ciudad o campo abierto
+
+**Antes:** siempre rural.
+**Medición:** urbano da unos 0,2 °C más (máximo 0,36 °C): edificios y árboles frenan el viento a 2 m.
+**Decisión:** opción "Ciudad o pueblo / Campo abierto", con **ciudad por defecto** (lado conservador). Los exponentes de viento urbano son los del código de Liljegren.
+
+### 5. Avisos
+
+- Días 2 y 3: aviso de que el pronóstico es menos preciso y hay que revisarlo ese mismo día.
+- Detalle técnico: el modelo supone el suelo a la temperatura del aire (sobre asfalto, losa o chapa al sol el TGBH real puede ser mayor), y a la sombra se cuenta la radiación del cielo.
+
+### Ajustes guardados
+
+Los ajustes viejos (`inSun`) se traducen solos (`normalizeSettings`): `inSun: false` pasa a "a la sombra". Quien no tenía "ciudad o campo" toma ciudad.
+
+### Lo que queda sin hacer, y por qué
+
+- **Tasa metabólica por tarea (Tabla 4):** hay que transcribir valores de la norma, y eso necesita confirmación del dueño (CLAUDE.md §2 y §13).
+- **Error real del pronóstico en Argentina:** hace falta comparar contra estaciones del SMN o contra un medidor de TGBH (fase 2).
+- **Altura en zonas de montaña:** con las coordenadas redondeadas (~5 km), Open-Meteo puede usar otra altura del terreno. Mandar la altura exacta revelaría más de la ubicación (CLAUDE.md §8), así que no se cambió. No se midió.

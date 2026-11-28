@@ -15,7 +15,8 @@ Pensada para trabajadores, capataces y profesionales de Seguridad e Higiene. Se 
   - dónde se trabaja;
   - qué tan pesada es la tarea;
   - si el trabajador está aclimatado;
-  - si trabaja al sol o a la sombra, y dónde descansa;
+  - si trabaja al sol, a la sombra o bajo techo, y dónde descansa;
+  - si la zona es ciudad o campo abierto (cambia el viento);
   - qué ropa usa.
 - Para la hora actual, muestra **cuántos minutos se puede trabajar y cuántos hay que descansar**. Lo dibuja en un *reloj de la hora*: el trabajo lleno, el descanso rayado.
 - Muestra el **TGBH estimado de cada hora** (hoy y los próximos días) en un *reloj del día*, contra el límite de la Res. SRT 30/2023, con un semáforo de riesgo.
@@ -25,7 +26,7 @@ Pensada para trabajadores, capataces y profesionales de Seguridad e Higiene. Se 
 
 ## Cómo se calcula
 
-Los pronósticos no traen los datos que pide el TGBH (temperatura de bulbo húmedo natural y de globo), así que se **estiman** a partir de temperatura, humedad, viento y radiación solar con un método publicado (Liljegren et al., 2008). Los valores límite y las correcciones por ropa se toman tal cual del anexo oficial de la Res. SRT 30/2023. Ante la duda, el cálculo elige siempre la opción más conservadora.
+Los pronósticos no traen los datos que pide el TGBH (temperatura de bulbo húmedo natural y de globo), así que se **estiman** a partir de temperatura, humedad, viento y radiación solar con un método publicado (Liljegren et al., 2008). Para cada hora se toma el peor momento (el comienzo o el final de la hora), y a la sombra se saca solo el sol directo: se sigue contando la radiación difusa del cielo. Los valores límite y las correcciones por ropa se toman tal cual del anexo oficial de la Res. SRT 30/2023. Ante la duda, el cálculo elige siempre la opción más conservadora.
 
 ## Privacidad
 
